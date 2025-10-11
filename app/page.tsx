@@ -28,11 +28,26 @@ const layoutedData = graphFormatService.layoutCategoriesWithNodes(
 	crossC1C2Relationships
 );
 
+// Find bidirectional edges
+const bidirectionalEdgeIds: string[] = [];
+const edgePairs = new Map<string, string>();
+
+for (const edge of layoutedData.edges) {
+	const pairKey = [edge.source, edge.target].sort().join("-");
+	if (edgePairs.has(pairKey)) {
+		bidirectionalEdgeIds.push(edge.id);
+		bidirectionalEdgeIds.push(edgePairs.get(pairKey)!);
+	} else {
+		edgePairs.set(pairKey, edge.id);
+	}
+}
+
 const { nodes: initialNodes, edges: initialEdges } = reactFlowService.convertDataToReactFlowDataTypes(
 	layoutedData.graphNodes,
 	layoutedData.c1Nodes,
 	layoutedData.c2Nodes,
 	layoutedData.edges,
+	bidirectionalEdgeIds,
 );
 
 export default function App() {
