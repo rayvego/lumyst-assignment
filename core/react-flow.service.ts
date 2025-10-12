@@ -1,3 +1,5 @@
+import { MarkerType } from '@xyflow/react';
+import type { Edge } from '@xyflow/react';
 import type { GraphNode, GraphEdge, C1Output, C2Subcategory } from './types';
 
 export class ReactFlowService {
@@ -5,7 +7,8 @@ export class ReactFlowService {
 		graphNodes: GraphNode[],
 		c1Nodes: C1Output[],
 		c2Nodes: C2Subcategory[],
-		edges: GraphEdge[]
+		edges: GraphEdge[],
+		bidirectionalEdges: string[] = []
 	) {
 		const reactFlowNodes = [
 			// Regular graph nodes
@@ -50,20 +53,40 @@ export class ReactFlowService {
 			}))
 		];
 
-		const reactFlowEdges = edges.map((edge) => ({
-			id: edge.id,
-			source: edge.source,
-			target: edge.target,
-			label: edge.label,
-			style: edge.label === 'contains'
-				? { stroke: '#9ca3af', strokeDasharray: '5,5', strokeWidth: 1 } // Dashed light gray for containment
-				: edge.id.startsWith('c2_relationship')
-				? { stroke: '#059669', strokeWidth: 2 } // Dark green for C2-C2 relationships
-				: edge.id.startsWith('cross_c1_c2_rel')
-				? { stroke: '#d97706', strokeWidth: 2 } // Dark orange for cross C1-C2 relationships
-				: { stroke: '#374151', strokeWidth: 1 }, // Dark gray for other edges
-			labelStyle: { fill: '#000', fontWeight: '500' },
-		}));
+		const processedBidirectionalEdges = new Set<string>();
+		const reactFlowEdges: Edge[] = edges.map((edge) => {
+			const isBidirectional = bidirectionalEdges.includes(edge.id);
+			let offset = 30;
+			if (isBidirectional) {
+				const pairKey = [edge.source, edge.target].sort().join("-");
+				if (processedBidirectionalEdges.has(pairKey)) {
+					offset = -30;
+				} else {
+					processedBidirectionalEdges.add(pairKey);
+				}
+			}
+
+			return {
+				id: edge.id,
+				source: edge.source,
+				target: edge.target,
+				label: edge.label,
+				type: 'smoothstep',
+				style: isBidirectional
+					? { stroke: '#ff0000', strokeWidth: 2 } // Red for bidirectional edges
+					: edge.label === 'contains'
+					? { stroke: '#9ca3af', strokeDasharray: '5,5', strokeWidth: 1 }
+					: edge.id.startsWith('c2_relationship')
+					? { stroke: '#059669', strokeWidth: 2 }
+					: edge.id.startsWith('cross_c1_c2_rel')
+					? { stroke: '#d97706', strokeWidth: 2 }
+					: { stroke: '#374151', strokeWidth: 1 },
+				labelStyle: { fill: '#000', fontWeight: '500' },
+				markerEnd: { type: MarkerType.ArrowClosed },
+				markerStart: isBidirectional ? { type: MarkerType.ArrowClosed } : undefined,
+				pathOptions: isBidirectional ? { offset } : undefined,
+			};
+		});
 
 		return {
 			nodes: reactFlowNodes,
