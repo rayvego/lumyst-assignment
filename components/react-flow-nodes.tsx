@@ -1,5 +1,6 @@
 import { Handle, Position } from "@xyflow/react";
 import type { ReactFlowNode } from "../core/types";
+import { arrangeGraph } from "../lib/layout";
 
 interface BaseNodeProps {
 	data: ReactFlowNode["data"];
@@ -198,3 +199,13 @@ export const nodeTypes = {
 	c2SubcategoryNode: C2SubcategoryNode,
 	graphNode: GraphNode,
 };
+
+// Example usage inside your component:
+const { nodes: arrangedNodes, edges: arrangedEdges } = arrangeGraph(nodes, edges);
+
+// Use arrangedNodes for rendering, e.g.:
+arrangedNodes.map((node) => (
+	<NodeComponent key={node.id} id={node.id} x={node.x} y={node.y} {...node} />
+));
+
+// Use arrangedEdges as needed;
