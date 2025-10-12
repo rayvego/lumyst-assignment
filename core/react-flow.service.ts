@@ -1,4 +1,5 @@
 import type { GraphNode, GraphEdge, C1Output, C2Subcategory } from './types';
+import { processBidirectionalEdges } from '../lib/bidirectionalEdgeProcessor';
 
 export class ReactFlowService {
 	convertDataToReactFlowDataTypes(
@@ -50,7 +51,7 @@ export class ReactFlowService {
 			}))
 		];
 
-		const reactFlowEdges = edges.map((edge) => ({
+		const rawEdges = edges.map((edge) => ({
 			id: edge.id,
 			source: edge.source,
 			target: edge.target,
@@ -64,6 +65,9 @@ export class ReactFlowService {
 				: { stroke: '#374151', strokeWidth: 1 }, // Dark gray for other edges
 			labelStyle: { fill: '#000', fontWeight: '500' },
 		}));
+
+		// Process edges to handle bidirectional edges
+		const reactFlowEdges = processBidirectionalEdges(rawEdges);
 
 		return {
 			nodes: reactFlowNodes,

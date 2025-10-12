@@ -7,6 +7,10 @@ import type {
 	GraphNode,
 } from "../types";
 import analysisData from "./analysis.json";
+import testBidirectionalData from "./test-bidirectional-data.json";
+
+// Toggle this to switch between test data and real data
+const USE_TEST_DATA = false;
 
 export function convertDataToGraphNodesAndEdges(): {
 	graphNodes: GraphNode[];
@@ -16,19 +20,22 @@ export function convertDataToGraphNodesAndEdges(): {
 	c2Relationships: C2Relationship[];
 	crossC1C2Relationships: CrossC1C2Relationship[];
 } {
-	const graphNodes: GraphNode[] = analysisData.analysisData.graphNodes.map((node) => ({
+	// Select data source based on flag
+	const dataSource = USE_TEST_DATA ? testBidirectionalData : analysisData;
+
+	const graphNodes: GraphNode[] = dataSource.analysisData.graphNodes.map((node) => ({
 		id: node.id,
 		label: node.label,
 	}));
 
-	const graphEdges: GraphEdge[] = analysisData.analysisData.graphEdges.map((edge) => ({
+	const graphEdges: GraphEdge[] = dataSource.analysisData.graphEdges.map((edge) => ({
 		id: edge.id,
 		source: edge.source,
 		target: edge.target,
 		label: edge.label ?? "",
 	}));
 
-	const c1Output: C1Output[] = analysisData.analysisData.c1Output.map((output) => ({
+	const c1Output: C1Output[] = dataSource.analysisData.c1Output.map((output) => ({
 		id: output.id,
 		label: output.c1Category,
 		c1Category: output.c1Category,
@@ -36,7 +43,7 @@ export function convertDataToGraphNodesAndEdges(): {
 		nodeIds: output.nodeIds,
 	}));
 
-	const c2Subcategories: C2Subcategory[] = analysisData.analysisData.c2Subcategories.map(
+	const c2Subcategories: C2Subcategory[] = dataSource.analysisData.c2Subcategories.map(
 		(subcategory) => ({
 			id: subcategory.id,
 			label: subcategory.c2Name,
@@ -49,7 +56,7 @@ export function convertDataToGraphNodesAndEdges(): {
 		}),
 	);
 
-	const c2Relationships: C2Relationship[] = analysisData.analysisData.c2Relationships.map(
+	const c2Relationships: C2Relationship[] = dataSource.analysisData.c2Relationships.map(
 		(relationship) => ({
 			id: relationship.id,
 			label: relationship.relationshipType,
@@ -60,7 +67,7 @@ export function convertDataToGraphNodesAndEdges(): {
 	);
 
 	const crossC1C2Relationships: CrossC1C2Relationship[] =
-		analysisData.analysisData.crossC1C2Relationships.map((relationship) => ({
+		dataSource.analysisData.crossC1C2Relationships.map((relationship) => ({
 			id: relationship.id,
 			label: relationship.relationshipType,
 			fromC1: relationship.fromC1,
