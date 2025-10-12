@@ -50,20 +50,35 @@ export class ReactFlowService {
 			}))
 		];
 
-		const reactFlowEdges = edges.map((edge) => ({
-			id: edge.id,
-			source: edge.source,
-			target: edge.target,
-			label: edge.label,
-			style: edge.label === 'contains'
-				? { stroke: '#9ca3af', strokeDasharray: '5,5', strokeWidth: 1 } // Dashed light gray for containment
-				: edge.id.startsWith('c2_relationship')
-				? { stroke: '#059669', strokeWidth: 2 } // Dark green for C2-C2 relationships
-				: edge.id.startsWith('cross_c1_c2_rel')
-				? { stroke: '#d97706', strokeWidth: 2 } // Dark orange for cross C1-C2 relationships
-				: { stroke: '#374151', strokeWidth: 1 }, // Dark gray for other edges
-			labelStyle: { fill: '#000', fontWeight: '500' },
-		}));
+	       const reactFlowEdges = edges.map((edge) => {
+		       // Use custom edge type for bidirectional edges
+		       const isBidirectional = (edge as any).bidirectional;
+		       const isReverse = (edge as any).isReverse;
+		       let edgeType = undefined;
+		       let data = undefined;
+		       if (isBidirectional) {
+			       edgeType = 'bidirectionalCurved';
+			       data = { isReverse };
+		       }
+		       return {
+			       id: edge.id,
+			       source: edge.source,
+			       target: edge.target,
+			       label: edge.label,
+			       type: edgeType,
+			       data,
+			       style: edge.label === 'contains'
+				       ? { stroke: '#9ca3af', strokeDasharray: '5,5', strokeWidth: 1 }
+				       : edge.id.startsWith('c2_relationship')
+				       ? { stroke: '#059669', strokeWidth: 2 }
+				       : edge.id.startsWith('cross_c1_c2_rel')
+				       ? { stroke: '#d97706', strokeWidth: 2 }
+				       : isBidirectional
+				       ? { stroke: '#2563eb', strokeWidth: 2 }
+				       : { stroke: '#374151', strokeWidth: 1 },
+			       labelStyle: { fill: '#000', fontWeight: '500' },
+		       };
+	       });
 
 		return {
 			nodes: reactFlowNodes,
