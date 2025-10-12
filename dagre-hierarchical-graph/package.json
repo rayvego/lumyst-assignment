@@ -1,0 +1,33 @@
+{
+  "name": "dagre-hierarchical-graph",
+  "version": "1.0.0",
+  "description": "A project implementing a hierarchical graph arrangement algorithm using Dagre in TypeScript.",
+  "main": "src/main.ts",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "dependencies": {
+    "dagre": "^0.8.5"
+  },
+  "devDependencies": {
+    "typescript": "^4.5.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/dagre-hierarchical-graph.git"
+  },
+  "keywords": [
+    "dagre",
+    "graph",
+    "typescript",
+    "algorithm"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/yourusername/dagre-hierarchical-graph/issues"
+  },
+  "homepage": "https://github.com/yourusername/dagre-hierarchical-graph#readme"
+}
