@@ -55,14 +55,18 @@ export class ReactFlowService {
 			source: edge.source,
 			target: edge.target,
 			label: edge.label,
-			style: edge.label === 'contains'
-				? { stroke: '#9ca3af', strokeDasharray: '5,5', strokeWidth: 1 } // Dashed light gray for containment
-				: edge.id.startsWith('c2_relationship')
-				? { stroke: '#059669', strokeWidth: 2 } // Dark green for C2-C2 relationships
-				: edge.id.startsWith('cross_c1_c2_rel')
-				? { stroke: '#d97706', strokeWidth: 2 } // Dark orange for cross C1-C2 relationships
-				: { stroke: '#374151', strokeWidth: 1 }, // Dark gray for other edges
-			labelStyle: { fill: '#000', fontWeight: '500' },
+			type: edge.type || "default",
+			data: edge.data || {},
+			style: edge.type === 'bidirectional'
+				? { stroke: "#1f2937", strokeWidth: 2 } // dark gray for bidirectional edges
+				: edge.label === "contains"
+					? { stroke: "#9ca3af", strokeDasharray: "5,5", strokeWidth: 1 }
+					: edge.id.startsWith("c2_relationship")
+						? { stroke: "#059669", strokeWidth: 2 }
+						: edge.id.startsWith("cross_c1_c2_rel")
+							? { stroke: "#d97706", strokeWidth: 2 }
+							: { stroke: "#374151", strokeWidth: 1 },
+			labelStyle: { fill: "#000", fontWeight: "500" },
 		}));
 
 		return {

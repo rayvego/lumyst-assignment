@@ -93,6 +93,24 @@ export class GraphFormatService {
 		// Calculate layout
 		dagre.layout(dagreGraph);
 
+		const edgePairs = new Map<string, GraphEdge>();
+
+		allEdges.forEach((edge) => {
+			const forwardKey = `${edge.source} - ${edge.target}`;
+			const reverseKey = `${edge.target} - ${edge.source}`;
+
+			if(edgePairs.has(reverseKey)){
+				const reverseEdge = edgePairs.get(reverseKey)!;
+
+				edge.type = "bidirectional";
+				reverseEdge.type = "bidirectional";
+
+				edge.data = {isReverse: true};
+				reverseEdge.data = {iseReverse: false};
+			}
+			edgePairs.set(forwardKey, edge);
+		})
+
 		// Apply positions to all nodes
 		const positionedGraphNodes = graphNodes.map((node) => {
 			const nodeWithPosition = dagreGraph.node(node.id);
