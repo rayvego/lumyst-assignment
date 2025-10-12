@@ -1,8 +1,9 @@
 import dagre from 'dagre';
+import ELK from 'elkjs/lib/elk.bundled';
 import type { GraphNode, GraphEdge, C1Output, C2Subcategory, C2Relationship, CrossC1C2Relationship } from './types';
 
 export class GraphFormatService {
-	layoutCategoriesWithNodes(
+	async layoutCategoriesWithNodes(
 		graphNodes: GraphNode[],
 		graphEdges: GraphEdge[],
 		c1Outputs: C1Output[],
@@ -15,11 +16,6 @@ export class GraphFormatService {
 		c2Subcategories.forEach(c2 => {
 			c2NameToIdMap.set(c2.c2Name, c2.id);
 		});
-		const dagreGraph = new dagre.graphlib.Graph();
-		dagreGraph.setDefaultEdgeLabel(() => ({}));
-
-		// Set up the graph
-		dagreGraph.setGraph({ rankdir: 'TB' });
 
 		// Add all nodes to dagre
 		const allNodes = [
@@ -27,11 +23,6 @@ export class GraphFormatService {
 			...c1Outputs.map(c1 => ({ ...c1, type: 'c1' })),
 			...c2Subcategories.map(c2 => ({ ...c2, type: 'c2' }))
 		];
-
-
-		allNodes.forEach((node) => {
-			dagreGraph.setNode(node.id, { width: 150, height: 50 });
-		});
 
 		// Add all edges to dagre
 		const allEdges: GraphEdge[] = [
@@ -61,45 +52,59 @@ export class GraphFormatService {
 			}).filter((edge): edge is GraphEdge => edge !== null),
 		];
 
-		allEdges.forEach((edge) => {
-			if (edge) {
-				dagreGraph.setEdge(edge.source, edge.target);
-			}
-		});
+		const elk = new ELK();
 
-		// Calculate layout
-		dagre.layout(dagreGraph);
+		const elkNodes = allNodes.map(node => ({
+			id: node.id,
+			width: 150, // Default width, adjust as needed
+			height: 50, // Default height, adjust as needed
+		}));
+
+		const elkEdges = allEdges.map(edge => ({
+			id: edge.id,
+			sources: [edge.source],
+			targets: [edge.target],
+		}));
+
+		const graph = {
+			id: 'root',
+			layoutOptions: { 'elk.algorithm': 'layered', 'elk.direction': 'DOWN', 'elk.spacing.nodeNode': '75', 'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX' },
+			children: elkNodes,
+			edges: elkEdges,
+		};
+
+		const positionedGraph = await elk.layout(graph);
 
 		// Apply positions to all nodes
 		const positionedGraphNodes = graphNodes.map((node) => {
-			const nodeWithPosition = dagreGraph.node(node.id);
+			const positionedNode = positionedGraph.children?.find(n => n.id === node.id);
 			return {
 				...node,
 				position: {
-					x: nodeWithPosition.x - nodeWithPosition.width / 2,
-					y: nodeWithPosition.y - nodeWithPosition.height / 2,
+					x: positionedNode?.x || 0,
+					y: positionedNode?.y || 0,
 				},
 			};
 		});
 
 		const positionedC1Nodes = c1Outputs.map((node) => {
-			const nodeWithPosition = dagreGraph.node(node.id);
+			const positionedNode = positionedGraph.children?.find(n => n.id === node.id);
 			return {
 				...node,
 				position: {
-					x: nodeWithPosition.x - nodeWithPosition.width / 2,
-					y: nodeWithPosition.y - nodeWithPosition.height / 2,
+					x: positionedNode?.x || 0,
+					y: positionedNode?.y || 0,
 				},
 			};
 		});
 
 		const positionedC2Nodes = c2Subcategories.map((node) => {
-			const nodeWithPosition = dagreGraph.node(node.id);
+			const positionedNode = positionedGraph.children?.find(n => n.id === node.id);
 			return {
 				...node,
 				position: {
-					x: nodeWithPosition.x - nodeWithPosition.width / 2,
-					y: nodeWithPosition.y - nodeWithPosition.height / 2,
+					x: positionedNode?.x || 0,
+					y: positionedNode?.y || 0,
 				},
 			};
 		});
