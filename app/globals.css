@@ -120,3 +120,29 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* React Flow - Force edge labels to render above nodes */
+.react-flow__renderer {
+  z-index: 1;
+}
+
+.react-flow__nodes {
+  z-index: 2;
+}
+
+.react-flow__edgelabel-renderer {
+  z-index: 1001 !important;
+  pointer-events: none;
+}
+
+.react-flow__edgelabel-renderer > div {
+  pointer-events: all;
+}
+
+.react-flow__edge-text {
+  pointer-events: all;
+}
+
+.react-flow__node.dragging {
+  z-index: 1000 !important;
+}

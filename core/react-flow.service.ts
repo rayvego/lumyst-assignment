@@ -50,20 +50,50 @@ export class ReactFlowService {
 			}))
 		];
 
-		const reactFlowEdges = edges.map((edge) => ({
-			id: edge.id,
-			source: edge.source,
-			target: edge.target,
-			label: edge.label,
-			style: edge.label === 'contains'
-				? { stroke: '#9ca3af', strokeDasharray: '5,5', strokeWidth: 1 } // Dashed light gray for containment
-				: edge.id.startsWith('c2_relationship')
-				? { stroke: '#059669', strokeWidth: 2 } // Dark green for C2-C2 relationships
-				: edge.id.startsWith('cross_c1_c2_rel')
-				? { stroke: '#d97706', strokeWidth: 2 } // Dark orange for cross C1-C2 relationships
-				: { stroke: '#374151', strokeWidth: 1 }, // Dark gray for other edges
-			labelStyle: { fill: '#000', fontWeight: '500' },
-		}));
+		const reactFlowEdges: any[] = [];
+		const processedEdges = new Map<string, any>();
+
+		for (const edge of edges) {
+			if (processedEdges.has(edge.id)) {
+				continue; // Already processed as part of a bidirectional pair
+			}
+
+			const reverseEdge = edges.find(
+				(e) => e.source === edge.target && e.target === edge.source
+			);
+
+			if (reverseEdge) {
+				// This is a bidirectional edge
+				processedEdges.set(edge.id, true);
+				processedEdges.set(reverseEdge.id, true);
+				reactFlowEdges.push({
+					id: `${edge.id}-${reverseEdge.id}`,
+					source: edge.source,
+					target: edge.target,
+					type: 'bidirectional',
+					data: { label: edge.label, bidirectionalLabel: reverseEdge.label },
+					style: { stroke: '#374151', strokeWidth: 1 },
+					labelStyle: { fill: '#000', fontWeight: '500' },
+				});
+			} else {
+				// Regular edge
+				reactFlowEdges.push({
+					id: edge.id,
+					source: edge.source,
+					target: edge.target,
+					label: edge.label,
+					type: 'default',
+					style: edge.label === 'contains'
+						? { stroke: '#9ca3af', strokeDasharray: '5,5', strokeWidth: 1 }
+						: edge.id.startsWith('c2_relationship')
+						? { stroke: '#059669', strokeWidth: 2 }
+						: edge.id.startsWith('cross_c1_c2_rel')
+						? { stroke: '#d97706', strokeWidth: 2 }
+						: { stroke: '#374151', strokeWidth: 1 },
+					labelStyle: { fill: '#000', fontWeight: '500' },
+				});
+			}
+		}
 
 		return {
 			nodes: reactFlowNodes,
