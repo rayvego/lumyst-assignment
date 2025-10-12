@@ -1,4 +1,3 @@
-// core/graph-format.service.ts
 import dagre from "dagre";
 import type {
   GraphNode,
@@ -9,15 +8,6 @@ import type {
   CrossC1C2Relationship,
 } from "./types";
 
-/**
- * Minimal, two-stage hierarchical layout:
- * 1) Per-C1 local layout (C2 subcategories + their member nodes) to avoid internal congestion.
- * 2) Master layout of C1 groups (each group sized to its subgraph bounding box).
- *
- * This file intentionally changes only layout logic — no UI/theme changes.
- */
-
-/* Tunable layout constants - increase for more spacing */
 const NODE_W = 150;
 const NODE_H = 50;
 const C2_W = 160;
