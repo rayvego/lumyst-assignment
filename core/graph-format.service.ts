@@ -58,6 +58,33 @@ export class GraphFormatService {
         const dagreGraph = new dagre.graphlib.Graph();
         dagreGraph.setDefaultEdgeLabel(() => ({}));
         dagreGraph.setGraph({ rankdir: 'TB' });
+		// Add all edges to dagre
+		const allEdges: GraphEdge[] = [
+			...graphEdges,
+			// Edges from C1 to their C2 subcategories
+			...c2Subcategories.map(c2 => ({
+				id: `c1-${c2.c1CategoryId}-to-c2-${c2.id}`,
+				source: c2.c1CategoryId,
+				target: c2.id,
+				label: 'contains'
+			})),
+
+			// C2 relationships
+			...c2Relationships.map(rel => {
+				const sourceId = c2NameToIdMap.get(rel.fromC2);
+				const targetId = c2NameToIdMap.get(rel.toC2);
+				if (!sourceId || !targetId) {
+					// Skip relationships where C2 nodes don't exist
+					return null;
+				}
+				return {
+					id: rel.id,
+					source: sourceId,
+					target: targetId,
+					label: rel.label
+				};
+			}).filter((edge): edge is GraphEdge => edge !== null),
+		];
 
         const allNodes = [
             ...graphNodes,
