@@ -6,6 +6,7 @@ import { useCallback, useState } from "react";
 import { convertDataToGraphNodesAndEdges } from "../core/data/data-converter";
 import { GraphFormatService } from "../core/graph-format.service";
 import { ReactFlowService } from "../core/react-flow.service";
+import BidirectionalEdge from "../components/BidirectionalEdge";
 
 const graphFormatService = new GraphFormatService();
 const reactFlowService = new ReactFlowService();
@@ -60,6 +61,7 @@ export default function App() {
 				onNodesChange={onNodesChange}
 				onEdgesChange={onEdgesChange}
 				onConnect={onConnect}
+				edgeTypes={{bidirectional:BidirectionalEdge}}
 				fitView
 				minZoom={0.1}
 				maxZoom={2}
