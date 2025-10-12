@@ -1,0 +1,80 @@
+{
+    "analysisData": {
+      "graphNodes": [
+        {
+          "id": "node-1",
+          "label": "API Error and Exception Handling"
+        },
+        {
+          "id": "node-2",
+          "label": "Application Routing and Lifecycle"
+        },
+        {
+          "id": "node-3",
+          "label": "Database Service"
+        },
+        {
+          "id": "node-4",
+          "label": "Authentication Module"
+        }
+      ],
+      "graphEdges": [
+        {
+          "id": "edge-1",
+          "source": "node-1",
+          "target": "node-2",
+          "label": "provides error utilities to"
+        },
+        {
+          "id": "edge-2",
+          "source": "node-2",
+          "target": "node-1",
+          "label": "reports errors back to"
+        },
+        {
+          "id": "edge-3",
+          "source": "node-3",
+          "target": "node-4",
+          "label": "validates credentials"
+        }
+      ],
+      "c1Output": [
+        {
+          "id": "c1-1",
+          "c1Category": "Core Services",
+          "nodesInCategory": 4,
+          "nodeIds": ["node-1", "node-2", "node-3", "node-4"]
+        }
+      ],
+      "c2Subcategories": [
+        {
+          "id": "c2-1",
+          "c1CategoryId": "c1-1",
+          "c2Name": "Error Management",
+          "description": "Handles application errors and exceptions",
+          "purpose": "Centralized error handling",
+          "nodeCount": 1,
+          "nodeIds": ["node-1"]
+        },
+        {
+          "id": "c2-2",
+          "c1CategoryId": "c1-1",
+          "c2Name": "Routing",
+          "description": "Manages application routing",
+          "purpose": "Route management",
+          "nodeCount": 1,
+          "nodeIds": ["node-2"]
+        }
+      ],
+      "c2Relationships": [
+        {
+          "id": "c2-rel-1",
+          "c1CategoryId": "c1-1",
+          "fromC2": "c2-1",
+          "toC2": "c2-2",
+          "relationshipType": "depends on"
+        }
+      ],
+      "crossC1C2Relationships": []
+    }
+  }

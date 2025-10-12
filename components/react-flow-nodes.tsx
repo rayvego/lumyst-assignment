@@ -1,5 +1,6 @@
 import { Handle, Position } from "@xyflow/react";
 import type { ReactFlowNode } from "../core/types";
+import { CustomBidirectionalEdge } from "./CustomBidirectionalEdge";
 
 interface BaseNodeProps {
 	data: ReactFlowNode["data"];
@@ -197,4 +198,9 @@ export const nodeTypes = {
 	c1CategoryNode: C1CategoryNode,
 	c2SubcategoryNode: C2SubcategoryNode,
 	graphNode: GraphNode,
+};
+
+// Edge type definitions for React Flow
+export const edgeTypes = {
+	custom: CustomBidirectionalEdge,
 };
