@@ -1,73 +1,180 @@
-import type { GraphNode, GraphEdge, C1Output, C2Subcategory } from './types';
+import dagre from "dagre";
+import type {
+    GraphNode,
+    GraphEdge,
+    C1Output,
+    C2Subcategory,
+    C2Relationship,
+    CrossC1C2Relationship,
+} from "./types";
 
-export class ReactFlowService {
-	convertDataToReactFlowDataTypes(
-		graphNodes: GraphNode[],
-		c1Nodes: C1Output[],
-		c2Nodes: C2Subcategory[],
-		edges: GraphEdge[]
-	) {
-		const reactFlowNodes = [
-			// Regular graph nodes
-			...graphNodes.map((node) => ({
-				id: node.id,
-				position: node.position || { x: 0, y: 0 },
-				data: { label: node.label },
-				type: 'default',
-				style: {
-					background: '#dbeafe',
-					border: '2px solid #3b82f6',
-					color: '#1e40af',
-					borderRadius: '6px'
-				},
-			})),
-			// C1 category nodes
-			...c1Nodes.map((node) => ({
-				id: node.id,
-				position: node.position || { x: 0, y: 0 },
-				data: { label: node.label },
-				type: 'default',
-				style: {
-					background: '#fef2f2',
-					border: '3px solid #dc2626',
-					color: '#991b1b',
-					fontWeight: 'bold',
-					borderRadius: '6px'
-				},
-			})),
-			// C2 subcategory nodes
-			...c2Nodes.map((node) => ({
-				id: node.id,
-				position: node.position || { x: 0, y: 0 },
-				data: { label: node.label },
-				type: 'default',
-				style: {
-					background: '#f0fdf4',
-					border: '2px solid #16a34a',
-					color: '#166534',
-					borderRadius: '6px'
-				},
-			}))
-		];
+export class GraphFormatService {
+    private _processEdgesForBundling(edges: GraphEdge[]): GraphEdge[] {
+        const edgeMap = new Map<string, GraphEdge>();
+        const processedEdges: GraphEdge[] = [];
+        const bundledEdgeIds = new Set<string>();
 
-		const reactFlowEdges = edges.map((edge) => ({
-			id: edge.id,
-			source: edge.source,
-			target: edge.target,
-			label: edge.label,
-			style: edge.label === 'contains'
-				? { stroke: '#9ca3af', strokeDasharray: '5,5', strokeWidth: 1 } // Dashed light gray for containment
-				: edge.id.startsWith('c2_relationship')
-				? { stroke: '#059669', strokeWidth: 2 } // Dark green for C2-C2 relationships
-				: edge.id.startsWith('cross_c1_c2_rel')
-				? { stroke: '#d97706', strokeWidth: 2 } // Dark orange for cross C1-C2 relationships
-				: { stroke: '#374151', strokeWidth: 1 }, // Dark gray for other edges
-			labelStyle: { fill: '#000', fontWeight: '500' },
-		}));
+        edges.forEach((edge) => {
+            const key = [edge.source, edge.target].sort().join("-");
+            const reverseKey = [edge.target, edge.source].sort().join("-");
+            const reverseEdge = edgeMap.get(reverseKey);
 
-		return {
-			nodes: reactFlowNodes,
-			edges: reactFlowEdges,
-		};
-	}
+            if (reverseEdge) {
+                // Found a bidirectional pair
+                const bundleId = key;
+
+                // Update the existing edge in the processed list
+                const existingEdgeIndex = processedEdges.findIndex(
+                    (e) => e.id === reverseEdge.id
+                );
+                if (existingEdgeIndex !== -1) {
+                    processedEdges[existingEdgeIndex] = {
+                        ...processedEdges[existingEdgeIndex],
+                        isBidirectional: true,
+                        bundleId,
+                        direction: "B_TO_A",
+                    };
+                }
+
+                // Add the new edge to the processed list
+                processedEdges.push({
+                    ...edge,
+                    isBidirectional: true,
+                    bundleId,
+                    direction: "A_TO_B",
+                });
+
+                // Mark both edge IDs as bundled
+                bundledEdgeIds.add(edge.id);
+                bundledEdgeIds.add(reverseEdge.id);
+            } else if (!bundledEdgeIds.has(edge.id)) {
+                // Not part of a bidirectional pair yet and not a duplicate
+                edgeMap.set(key, edge);
+                processedEdges.push(edge);
+            }
+        });
+
+        // Filter out duplicates
+        return processedEdges.filter(
+            (edge, index, self) =>
+                index === self.findIndex((e) => e.id === edge.id)
+        );
+    }
+
+    layoutCategoriesWithNodes(
+        graphNodes: GraphNode[],
+        graphEdges: GraphEdge[],
+        c1Outputs: C1Output[],
+        c2Subcategories: C2Subcategory[],
+        c2Relationships: C2Relationship[],
+        crossC1C2Relationships: CrossC1C2Relationship[]
+    ) {
+        // Map C2 names to C2 IDs
+        const c2NameToIdMap = new Map<string, string>();
+        c2Subcategories.forEach((c2) => {
+            c2NameToIdMap.set(c2.c2Name, c2.id);
+        });
+
+        const dagreGraph = new dagre.graphlib.Graph();
+        dagreGraph.setDefaultEdgeLabel(() => ({}));
+        dagreGraph.setGraph({ rankdir: "TB" });
+
+        // Add all nodes to dagre
+        const allNodes = [
+            ...graphNodes,
+            ...c1Outputs.map((c1) => ({ ...c1, type: "c1" })),
+            ...c2Subcategories.map((c2) => ({ ...c2, type: "c2" })),
+        ];
+
+        allNodes.forEach((node) => {
+            dagreGraph.setNode(node.id, { width: 150, height: 50 });
+        });
+
+        // Construct edges
+        const allEdges: GraphEdge[] = [
+            ...graphEdges,
+
+            // Edges from C1 → C2
+            ...c2Subcategories.map((c2) => ({
+                id: `c1-${c2.c1CategoryId}-to-c2-${c2.id}`,
+                source: c2.c1CategoryId,
+                target: c2.id,
+                label: "contains",
+            })),
+
+            // Edges from C2 → individual nodes
+            ...c2Subcategories.flatMap((c2) =>
+                c2.nodeIds.map((nodeId) => ({
+                    id: `c2-${c2.id}-to-node-${nodeId}`,
+                    source: c2.id,
+                    target: nodeId,
+                    label: "contains",
+                }))
+            ),
+
+            // C2 relationships
+            ...c2Relationships
+                .map((rel) => {
+                    const sourceId = c2NameToIdMap.get(rel.fromC2);
+                    const targetId = c2NameToIdMap.get(rel.toC2);
+                    if (!sourceId || !targetId) return null;
+                    return {
+                        id: rel.id,
+                        source: sourceId,
+                        target: targetId,
+                        label: rel.label,
+                    };
+                })
+                .filter((edge): edge is GraphEdge => edge !== null),
+
+            // Cross C1–C2 relationships
+            ...crossC1C2Relationships
+                .map((rel) => {
+                    const sourceId = c2NameToIdMap.get(rel.fromC2);
+                    const targetId = c2NameToIdMap.get(rel.toC2);
+                    if (!sourceId || !targetId) return null;
+                    return {
+                        id: rel.id,
+                        source: sourceId,
+                        target: targetId,
+                        label: rel.label,
+                    };
+                })
+                .filter((edge): edge is GraphEdge => edge !== null),
+        ];
+
+        // Identify and bundle bidirectional edges
+        const processedEdges = this._processEdgesForBundling(allEdges);
+
+        processedEdges.forEach((edge) => {
+            dagreGraph.setEdge(edge.source, edge.target);
+        });
+
+        // Perform layout calculation
+        dagre.layout(dagreGraph);
+
+        // Apply computed positions
+        const getPositionedNodes = (nodes: any[]) =>
+            nodes.map((node) => {
+                const nodePos = dagreGraph.node(node.id);
+                return {
+                    ...node,
+                    position: {
+                        x: nodePos.x - nodePos.width / 2,
+                        y: nodePos.y - nodePos.height / 2,
+                    },
+                };
+            });
+
+        const positionedGraphNodes = getPositionedNodes(graphNodes);
+        const positionedC1Nodes = getPositionedNodes(c1Outputs);
+        const positionedC2Nodes = getPositionedNodes(c2Subcategories);
+
+        return {
+            graphNodes: positionedGraphNodes,
+            c1Nodes: positionedC1Nodes,
+            c2Nodes: positionedC2Nodes,
+            edges: processedEdges,
+        };
+    }
 }
