@@ -1,6 +1,10 @@
 "use client";
 
 import { addEdge, applyEdgeChanges, applyNodeChanges, ReactFlow } from "@xyflow/react";
+import { BidirectionalCurvedEdge } from "../components/BidirectionalCurvedEdge";
+const edgeTypes = {
+	bidirectionalCurved: BidirectionalCurvedEdge,
+};
 import "@xyflow/react/dist/style.css";
 import { useCallback, useState } from "react";
 import { convertDataToGraphNodesAndEdges } from "../core/data/data-converter";
@@ -54,17 +58,18 @@ export default function App() {
 
 	return (
 		<div style={{ width: "100vw", height: "100vh", background: "white" }}>
-			<ReactFlow
-				nodes={nodes}
-				edges={edges}
-				onNodesChange={onNodesChange}
-				onEdgesChange={onEdgesChange}
-				onConnect={onConnect}
-				fitView
-				minZoom={0.1}
-				maxZoom={2}
-				style={{ background: "white" }}
-			/>
+		       <ReactFlow
+			       nodes={nodes}
+			       edges={edges}
+			       onNodesChange={onNodesChange}
+			       onEdgesChange={onEdgesChange}
+			       onConnect={onConnect}
+			       fitView
+			       minZoom={0.1}
+			       maxZoom={2}
+			       style={{ background: "white" }}
+			       edgeTypes={edgeTypes}
+		       />
 		</div>
 	);
 }
