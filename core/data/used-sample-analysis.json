@@ -1,0 +1,641 @@
+{
+  "analysisData": {
+    "graphNodes": [
+      {
+        "id": "node-1",
+        "label": "API Error and Exception Handling"
+      },
+      {
+        "id": "node-2",
+        "label": "Application Routing and Lifecycle"
+      },
+      {
+        "id": "node-3",
+        "label": "Database Service"
+      },
+      {
+        "id": "node-4",
+        "label": "Authentication Module"
+      },
+      {
+        "id": "node-5",
+        "label": "Configuration Loader"
+      },
+      {
+        "id": "node-6",
+        "label": "Logging Service"
+      },
+      {
+        "id": "node-7",
+        "label": "Cache Layer"
+      },
+      {
+        "id": "node-8",
+        "label": "Metrics Collector"
+      },
+      {
+        "id": "node-9",
+        "label": "Health Check"
+      },
+      {
+        "id": "node-10",
+        "label": "Feature Flags"
+      },
+      {
+        "id": "node-11",
+        "label": "User Service"
+      },
+      {
+        "id": "node-12",
+        "label": "Session Store"
+      },
+      {
+        "id": "node-13",
+        "label": "Notification Queue"
+      },
+      {
+        "id": "node-14",
+        "label": "Email Service"
+      },
+      {
+        "id": "node-15",
+        "label": "Search Index"
+      },
+      {
+        "id": "node-16",
+        "label": "Payment Gateway"
+      },
+      {
+        "id": "node-17",
+        "label": "Billing Processor"
+      },
+      {
+        "id": "node-18",
+        "label": "Reporting Engine"
+      },
+      {
+        "id": "node-19",
+        "label": "Export Service"
+      },
+      {
+        "id": "node-20",
+        "label": "Import Service"
+      },
+      {
+        "id": "node-21",
+        "label": "Admin Console"
+      },
+      {
+        "id": "node-22",
+        "label": "Permissions Manager"
+      },
+      {
+        "id": "node-23",
+        "label": "Search API"
+      },
+      {
+        "id": "node-24",
+        "label": "Analytics Collector"
+      },
+      {
+        "id": "node-25",
+        "label": "Recommendation Engine"
+      },
+      {
+        "id": "node-26",
+        "label": "Data Transformer"
+      },
+      {
+        "id": "node-27",
+        "label": "ETL Scheduler"
+      },
+      {
+        "id": "node-28",
+        "label": "Cache Invalidation"
+      },
+      {
+        "id": "node-29",
+        "label": "Auth Token Service"
+      },
+      {
+        "id": "node-30",
+        "label": "OAuth Handler"
+      },
+      {
+        "id": "node-31",
+        "label": "UI Renderer"
+      },
+      {
+        "id": "node-32",
+        "label": "Static Assets"
+      },
+      {
+        "id": "node-33",
+        "label": "Localization"
+      },
+      {
+        "id": "node-34",
+        "label": "Rate Limiter"
+      },
+      {
+        "id": "node-35",
+        "label": "Audit Logger"
+      },
+      {
+        "id": "node-36",
+        "label": "Session Validator"
+      },
+      {
+        "id": "node-37",
+        "label": "Policy Engine"
+      },
+      {
+        "id": "node-38",
+        "label": "GraphQL Endpoint"
+      },
+      {
+        "id": "node-39",
+        "label": "REST API"
+      },
+      {
+        "id": "node-40",
+        "label": "File Storage"
+      },
+      {
+        "id": "node-41",
+        "label": "Image Processor"
+      },
+      {
+        "id": "node-42",
+        "label": "Video Transcoder"
+      },
+      {
+        "id": "node-43",
+        "label": "Search Crawler"
+      },
+      {
+        "id": "node-44",
+        "label": "Data Archive"
+      },
+      {
+        "id": "node-45",
+        "label": "Legacy Adapter"
+      },
+      {
+        "id": "node-46",
+        "label": "Webhook Manager"
+      },
+      {
+        "id": "node-47",
+        "label": "Third-Party Integrations"
+      },
+      {
+        "id": "node-48",
+        "label": "Scheduler"
+      },
+      {
+        "id": "node-49",
+        "label": "Background Worker"
+      },
+      {
+        "id": "node-50",
+        "label": "Job Queue"
+      },
+      {
+        "id": "node-51",
+        "label": "Metrics Aggregator"
+      },
+      {
+        "id": "node-52",
+        "label": "Alerting Service"
+      },
+      {
+        "id": "node-53",
+        "label": "Feature Experiment"
+      },
+      {
+        "id": "node-54",
+        "label": "A/B Testing"
+      },
+      {
+        "id": "node-55",
+        "label": "CI/CD Hook"
+      },
+      {
+        "id": "node-56",
+        "label": "Build Artifacts"
+      },
+      {
+        "id": "node-57",
+        "label": "Secrets Manager"
+      },
+      {
+        "id": "node-58",
+        "label": "Key Rotation"
+      },
+      {
+        "id": "node-59",
+        "label": "Policy Auditor"
+      },
+      {
+        "id": "node-60",
+        "label": "Data Validator"
+      },
+      {
+        "id": "node-61",
+        "label": "Schema Registry"
+      },
+      {
+        "id": "node-62",
+        "label": "Contract Tester"
+      },
+      {
+        "id": "node-63",
+        "label": "Experimentation SDK"
+      },
+      {
+        "id": "node-64",
+        "label": "User Analytics"
+      },
+      {
+        "id": "node-65",
+        "label": "Data Lake Ingest"
+      },
+      {
+        "id": "node-66",
+        "label": "Stream Processor"
+      },
+      {
+        "id": "node-67",
+        "label": "Event Router"
+      },
+      {
+        "id": "node-68",
+        "label": "Proxy Service"
+      },
+      {
+        "id": "node-69",
+        "label": "TLS Termination"
+      },
+      {
+        "id": "node-70",
+        "label": "Load Balancer"
+      },
+      {
+        "id": "node-71",
+        "label": "Service Discovery"
+      },
+      {
+        "id": "node-72",
+        "label": "Config Sync"
+      },
+      {
+        "id": "node-73",
+        "label": "Connection Pool"
+      },
+      {
+        "id": "node-74",
+        "label": "Query Optimizer"
+      },
+      {
+        "id": "node-75",
+        "label": "Indices Manager"
+      },
+      {
+        "id": "node-76",
+        "label": "Shard Controller"
+      },
+      {
+        "id": "node-77",
+        "label": "Replication Manager"
+      },
+      {
+        "id": "node-78",
+        "label": "Cluster Monitor"
+      },
+      {
+        "id": "node-79",
+        "label": "Backup Service"
+      },
+      {
+        "id": "node-80",
+        "label": "Restore Service"
+      },
+      {
+        "id": "node-81",
+        "label": "CDN Integration"
+      },
+      {
+        "id": "node-82",
+        "label": "Permission Sync"
+      },
+      {
+        "id": "node-83",
+        "label": "Billing Reports"
+      },
+      {
+        "id": "node-84",
+        "label": "Invoicing"
+      },
+      {
+        "id": "node-85",
+        "label": "Fraud Detection"
+      },
+      {
+        "id": "node-86",
+        "label": "Telemetry"
+      },
+      {
+        "id": "node-87",
+        "label": "Support Tools"
+      },
+      {
+        "id": "node-88",
+        "label": "System Health Dashboard"
+      },
+      {
+        "id": "node-89",
+        "label": "Configuration UI"
+      },
+      {
+        "id": "node-90",
+        "label": "Data Catalog"
+      },
+      {
+        "id": "node-91",
+        "label": "Access Logs"
+      },
+      {
+        "id": "node-92",
+        "label": "Metrics Exporter"
+      },
+      {
+        "id": "node-93",
+        "label": "KPI Tracker"
+      },
+      {
+        "id": "node-94",
+        "label": "Audit Trail"
+      },
+      {
+        "id": "node-95",
+        "label": "Data Retention"
+      },
+      {
+        "id": "node-96",
+        "label": "Encryption Service"
+      },
+      {
+        "id": "node-97",
+        "label": "Key Management"
+      },
+      {
+        "id": "node-98",
+        "label": "SLA Monitor"
+      },
+      {
+        "id": "node-99",
+        "label": "Chaos Testing"
+      },
+      {
+        "id": "node-100",
+        "label": "Feature Rollout"
+      },
+      {
+        "id": "node-101",
+        "label": "Telemetry Pipeline"
+      },
+      {
+        "id": "node-102",
+        "label": "Inference Engine"
+      },
+      {
+        "id": "node-103",
+        "label": "Model Registry"
+      },
+      {
+        "id": "node-104",
+        "label": "Model Trainer"
+      },
+      {
+        "id": "node-105",
+        "label": "Data Quality"
+      },
+      {
+        "id": "node-106",
+        "label": "Labeling Service"
+      },
+      {
+        "id": "node-107",
+        "label": "Feature Store"
+      },
+      {
+        "id": "node-108",
+        "label": "Experiment Runner"
+      },
+      {
+        "id": "node-109",
+        "label": "Data Sampler"
+      },
+      {
+        "id": "node-110",
+        "label": "Pipeline Orchestrator"
+      },
+      {
+        "id": "node-111",
+        "label": "Cluster Autoscaler"
+      },
+      {
+        "id": "node-112",
+        "label": "Node Provisioner"
+      },
+      {
+        "id": "node-113",
+        "label": "Cluster Security"
+      },
+      {
+        "id": "node-114",
+        "label": "Network Policy"
+      },
+      {
+        "id": "node-115",
+        "label": "DNS Service"
+      },
+      {
+        "id": "node-116",
+        "label": "Service Mesh"
+      },
+      {
+        "id": "node-117",
+        "label": "Tracing Collector"
+      },
+      {
+        "id": "node-118",
+        "label": "Distributed Tracing"
+      },
+      {
+        "id": "node-119",
+        "label": "Edge Proxy"
+      },
+      {
+        "id": "node-120",
+        "label": "Observability Gateway"
+      }
+    ],
+    "graphEdges": [
+      { "id": "edge-1", "source": "node-1", "target": "node-2", "label": "uses" },
+      { "id": "edge-2", "source": "node-2", "target": "node-1", "label": "calls back" },
+      { "id": "edge-3", "source": "node-3", "target": "node-4", "label": "authenticates" },
+      { "id": "edge-4", "source": "node-5", "target": "node-6", "label": "configures" },
+      { "id": "edge-5", "source": "node-6", "target": "node-7", "label": "writes metrics to" },
+      { "id": "edge-6", "source": "node-7", "target": "node-8", "label": "invalidates" },
+      { "id": "edge-7", "source": "node-9", "target": "node-10", "label": "checks" },
+      { "id": "edge-8", "source": "node-11", "target": "node-12", "label": "stores session in" },
+      { "id": "edge-9", "source": "node-13", "target": "node-14", "label": "sends via" },
+      { "id": "edge-10", "source": "node-15", "target": "node-16", "label": "indexes for" },
+      { "id": "edge-11", "source": "node-16", "target": "node-17", "label": "charges through" },
+      { "id": "edge-12", "source": "node-18", "target": "node-19", "label": "exports to" },
+      { "id": "edge-13", "source": "node-20", "target": "node-21", "label": "used by" },
+      { "id": "edge-14", "source": "node-22", "target": "node-23", "label": "controls access to" },
+      { "id": "edge-15", "source": "node-24", "target": "node-25", "label": "feeds" },
+      { "id": "edge-16", "source": "node-25", "target": "node-26", "label": "trains" },
+      { "id": "edge-17", "source": "node-27", "target": "node-28", "label": "schedules" },
+      { "id": "edge-18", "source": "node-29", "target": "node-30", "label": "issues" },
+      { "id": "edge-19", "source": "node-31", "target": "node-32", "label": "serves" },
+      { "id": "edge-20", "source": "node-33", "target": "node-34", "label": "localizes" },
+      { "id": "edge-21", "source": "node-34", "target": "node-35", "label": "limits" },
+      { "id": "edge-22", "source": "node-36", "target": "node-37", "label": "validates" },
+      { "id": "edge-23", "source": "node-38", "target": "node-39", "label": "exposes" },
+      { "id": "edge-24", "source": "node-40", "target": "node-41", "label": "stores" },
+      { "id": "edge-25", "source": "node-41", "target": "node-42", "label": "processes" },
+      { "id": "edge-26", "source": "node-42", "target": "node-43", "label": "feeds" },
+      { "id": "edge-27", "source": "node-44", "target": "node-45", "label": "adapts" },
+      { "id": "edge-28", "source": "node-46", "target": "node-47", "label": "manages" },
+      { "id": "edge-29", "source": "node-48", "target": "node-49", "label": "schedules" },
+      { "id": "edge-30", "source": "node-50", "target": "node-51", "label": "queues" },
+      { "id": "edge-31", "source": "node-51", "target": "node-52", "label": "aggregates" },
+      { "id": "edge-32", "source": "node-53", "target": "node-54", "label": "runs" },
+      { "id": "edge-33", "source": "node-55", "target": "node-56", "label": "builds" },
+      { "id": "edge-34", "source": "node-57", "target": "node-58", "label": "stores" },
+      { "id": "edge-35", "source": "node-59", "target": "node-60", "label": "audits" },
+      { "id": "edge-36", "source": "node-61", "target": "node-62", "label": "registers" },
+      { "id": "edge-37", "source": "node-63", "target": "node-64", "label": "collects" },
+      { "id": "edge-38", "source": "node-65", "target": "node-66", "label": "ingests" },
+      { "id": "edge-39", "source": "node-67", "target": "node-68", "label": "routes" },
+      { "id": "edge-40", "source": "node-68", "target": "node-69", "label": "terminates" },
+      { "id": "edge-41", "source": "node-70", "target": "node-71", "label": "balances" },
+      { "id": "edge-42", "source": "node-72", "target": "node-73", "label": "syncs" },
+      { "id": "edge-43", "source": "node-74", "target": "node-75", "label": "optimizes" },
+      { "id": "edge-44", "source": "node-76", "target": "node-77", "label": "replicates" },
+      { "id": "edge-45", "source": "node-78", "target": "node-79", "label": "monitors" },
+      { "id": "edge-46", "source": "node-80", "target": "node-81", "label": "restores to" },
+      { "id": "edge-47", "source": "node-82", "target": "node-83", "label": "syncs" },
+      { "id": "edge-48", "source": "node-84", "target": "node-85", "label": "invoices" },
+      { "id": "edge-49", "source": "node-86", "target": "node-87", "label": "tracks" },
+      { "id": "edge-50", "source": "node-88", "target": "node-89", "label": "displays" },
+      { "id": "edge-51", "source": "node-90", "target": "node-91", "label": "catalogs" },
+      { "id": "edge-52", "source": "node-92", "target": "node-93", "label": "exports metrics to" },
+      { "id": "edge-53", "source": "node-94", "target": "node-95", "label": "archives" },
+      { "id": "edge-54", "source": "node-96", "target": "node-97", "label": "encrypts" },
+      { "id": "edge-55", "source": "node-98", "target": "node-99", "label": "monitors" },
+      { "id": "edge-56", "source": "node-100", "target": "node-101", "label": "pipes" },
+      { "id": "edge-57", "source": "node-102", "target": "node-103", "label": "registers model in" },
+      { "id": "edge-58", "source": "node-104", "target": "node-105", "label": "validates" },
+      { "id": "edge-59", "source": "node-106", "target": "node-107", "label": "stores features in" },
+      { "id": "edge-60", "source": "node-108", "target": "node-109", "label": "samples via" },
+      { "id": "edge-61", "source": "node-110", "target": "node-111", "label": "orchestrates" },
+      { "id": "edge-62", "source": "node-112", "target": "node-113", "label": "provisions" },
+      { "id": "edge-63", "source": "node-114", "target": "node-115", "label": "applies" },
+      { "id": "edge-64", "source": "node-116", "target": "node-117", "label": "collects" },
+      { "id": "edge-65", "source": "node-117", "target": "node-118", "label": "traces" },
+      { "id": "edge-66", "source": "node-118", "target": "node-119", "label": "proxies to" },
+  { "id": "edge-67", "source": "node-119", "target": "node-120", "label": "feeds" },
+      { "id": "edge-68", "source": "node-11", "target": "node-24", "label": "reports" },
+      { "id": "edge-69", "source": "node-24", "target": "node-11", "label": "enriches" },
+      { "id": "edge-70", "source": "node-25", "target": "node-16", "label": "consumes" },
+      { "id": "edge-71", "source": "node-16", "target": "node-25", "label": "provides data to" },
+      { "id": "edge-72", "source": "node-31", "target": "node-15", "label": "queries" },
+      { "id": "edge-73", "source": "node-15", "target": "node-31", "label": "serves results to" },
+      { "id": "edge-74", "source": "node-40", "target": "node-14", "label": "stores attachments for" },
+      { "id": "edge-75", "source": "node-14", "target": "node-13", "label": "enqueues" },
+      { "id": "edge-76", "source": "node-49", "target": "node-50", "label": "pushes to" },
+      { "id": "edge-77", "source": "node-50", "target": "node-49", "label": "consumes from" },
+      { "id": "edge-78", "source": "node-66", "target": "node-67", "label": "routes to" },
+      { "id": "edge-79", "source": "node-67", "target": "node-66", "label": "emits events to" },
+      { "id": "edge-80", "source": "node-78", "target": "node-92", "label": "sends metrics to" },
+      { "id": "edge-81", "source": "node-92", "target": "node-51", "label": "aggregates into" },
+      { "id": "edge-82", "source": "node-101", "target": "node-102", "label": "feeds pipeline" },
+      { "id": "edge-83", "source": "node-102", "target": "node-110", "label": "produces models for" },
+      { "id": "edge-84", "source": "node-103", "target": "node-104", "label": "used by" },
+      { "id": "edge-85", "source": "node-100", "target": "node-105", "label": "pipes telemetry to" },
+      { "id": "edge-86", "source": "node-105", "target": "node-106", "label": "validates data for" },
+      { "id": "edge-87", "source": "node-108", "target": "node-109", "label": "samples data for" },
+      { "id": "edge-88", "source": "node-110", "target": "node-66", "label": "orchestrates ingestion to" },
+      { "id": "edge-89", "source": "node-70", "target": "node-90", "label": "routes traffic to" },
+      { "id": "edge-90", "source": "node-90", "target": "node-31", "label": "provides assets to" },
+      { "id": "edge-91", "source": "node-55", "target": "node-56", "label": "triggers build artifacts for" },
+      { "id": "edge-92", "source": "node-59", "target": "node-94", "label": "audits into" },
+      { "id": "edge-93", "source": "node-96", "target": "node-97", "label": "manages keys for" },
+      { "id": "edge-94", "source": "node-98", "target": "node-88", "label": "monitors" },
+      { "id": "edge-95", "source": "node-24", "target": "node-64", "label": "sends user metrics to" },
+      { "id": "edge-96", "source": "node-64", "target": "node-25", "label": "informs" },
+      { "id": "edge-97", "source": "node-12", "target": "node-36", "label": "validated by" },
+      { "id": "edge-98", "source": "node-36", "target": "node-12", "label": "reads session from" },
+      { "id": "edge-99", "source": "node-20", "target": "node-19", "label": "imports to" },
+      { "id": "edge-100", "source": "node-19", "target": "node-20", "label": "exports to" },
+      { "id": "edge-101", "source": "node-46", "target": "node-47", "label": "integrates with" },
+      { "id": "edge-102", "source": "node-47", "target": "node-46", "label": "auths via" },
+      { "id": "edge-103", "source": "node-41", "target": "node-43", "label": "indexes for" },
+      { "id": "edge-104", "source": "node-43", "target": "node-15", "label": "feeds index for" },
+      { "id": "edge-105", "source": "node-75", "target": "node-74", "label": "supports" },
+      { "id": "edge-106", "source": "node-115", "target": "node-119", "label": "resolves for" },
+      { "id": "edge-107", "source": "node-58", "target": "node-57", "label": "rotates keys for" },
+      { "id": "edge-108", "source": "node-21", "target": "node-22", "label": "administers" },
+      { "id": "edge-109", "source": "node-22", "target": "node-21", "label": "reports to" },
+      { "id": "edge-110", "source": "node-84", "target": "node-83", "label": "generates" },
+      { "id": "edge-111", "source": "node-83", "target": "node-84", "label": "consumes" },
+      { "id": "edge-112", "source": "node-37", "target": "node-59", "label": "enforces" },
+      { "id": "edge-113", "source": "node-59", "target": "node-37", "label": "logs for" },
+      { "id": "edge-114", "source": "node-66", "target": "node-24", "label": "routes telemetry to" },
+      { "id": "edge-115", "source": "node-24", "target": "node-92", "label": "forwards metrics to" },
+      { "id": "edge-116", "source": "node-101", "target": "node-110", "label": "feeds" },
+      { "id": "edge-117", "source": "node-26", "target": "node-27", "label": "transforms for" },
+      { "id": "edge-118", "source": "node-27", "target": "node-110", "label": "scheduled by" },
+      { "id": "edge-119", "source": "node-102", "target": "node-106", "label": "annotates data for" },
+      { "id": "edge-120", "source": "node-107", "target": "node-71", "label": "stores features for" }
+  ],
+  "c1Output": [
+      { "id": "c1-1", "c1Category": "Core Services", "nodesInCategory": 30, "nodeIds": ["node-1","node-2","node-3","node-4","node-5","node-6","node-7","node-8","node-9","node-10","node-11","node-12","node-13","node-14","node-15","node-16","node-17","node-18","node-19","node-20","node-21","node-22","node-23","node-24","node-25","node-26","node-27","node-28","node-29","node-30"] },
+      { "id": "c1-2", "c1Category": "Data & Analytics", "nodesInCategory": 30, "nodeIds": ["node-31","node-32","node-33","node-34","node-35","node-36","node-37","node-38","node-39","node-40","node-41","node-42","node-43","node-44","node-45","node-46","node-47","node-48","node-49","node-50","node-51","node-52","node-53","node-54","node-55","node-56","node-57","node-58","node-59","node-60"] },
+      { "id": "c1-3", "c1Category": "Platform", "nodesInCategory": 30, "nodeIds": ["node-61","node-62","node-63","node-64","node-65","node-66","node-67","node-68","node-69","node-70","node-71","node-72","node-73","node-74","node-75","node-76","node-77","node-78","node-79","node-80","node-81","node-82","node-83","node-84","node-85","node-86","node-87","node-88","node-89","node-90"] },
+      { "id": "c1-4", "c1Category": "Infrastructure", "nodesInCategory": 15, "nodeIds": ["node-91","node-92","node-93","node-94","node-95","node-96","node-97","node-98","node-99","node-100","node-101","node-102","node-103","node-104","node-105"] },
+      { "id": "c1-5", "c1Category": "ML / AI", "nodesInCategory": 15, "nodeIds": ["node-106","node-107","node-108","node-109","node-110","node-111","node-112","node-113","node-114","node-115","node-116","node-117","node-118","node-119","node-120"] }
+    ],
+    "c2Subcategories": [
+      { "id": "c2-1", "c1CategoryId": "c1-1", "c2Name": "Error Management", "description": "Handles errors", "purpose": "Centralized", "nodeCount": 3, "nodeIds": ["node-1","node-6","node-35"] },
+      { "id": "c2-2", "c1CategoryId": "c1-1", "c2Name": "Auth", "description": "Authentication", "purpose": "Auth flows", "nodeCount": 4, "nodeIds": ["node-4","node-29","node-30","node-36"] },
+      { "id": "c2-3", "c1CategoryId": "c1-1", "c2Name": "Config", "description": "Configuration", "purpose": "Load configs", "nodeCount": 3, "nodeIds": ["node-5","node-72","node-89"] },
+      { "id": "c2-4", "c1CategoryId": "c1-2", "c2Name": "Ingestion", "description": "Data ingestion", "purpose": "Collect data", "nodeCount": 6, "nodeIds": ["node-24","node-65","node-66","node-67","node-88","node-110"] },
+      { "id": "c2-5", "c1CategoryId": "c1-2", "c2Name": "Processing", "description": "Stream processing", "purpose": "Transform", "nodeCount": 5, "nodeIds": ["node-26","node-27","node-38","node-109","node-106"] },
+      { "id": "c2-6", "c1CategoryId": "c1-2", "c2Name": "Indexing", "description": "Search indexing", "purpose": "Search", "nodeCount": 4, "nodeIds": ["node-15","node-43","node-23","node-92"] },
+      { "id": "c2-7", "c1CategoryId": "c1-2", "c2Name": "Analytics", "description": "User analytics", "purpose": "Metrics", "nodeCount": 4, "nodeIds": ["node-64","node-24","node-51","node-93"] },
+      { "id": "c2-8", "c1CategoryId": "c1-3", "c2Name": "Storage", "description": "File storage", "purpose": "Assets", "nodeCount": 5, "nodeIds": ["node-40","node-41","node-42","node-44","node-79"] },
+      { "id": "c2-9", "c1CategoryId": "c1-3", "c2Name": "Orchestration", "description": "Orchestration", "purpose": "Jobs & pipelines", "nodeCount": 4, "nodeIds": ["node-48","node-49","node-50","node-110"] },
+      { "id": "c2-10", "c1CategoryId": "c1-3", "c2Name": "Search", "description": "Search services", "purpose": "Search API", "nodeCount": 3, "nodeIds": ["node-31","node-15","node-74"] },
+      { "id": "c2-11", "c1CategoryId": "c1-4", "c2Name": "Infra Monitoring", "description": "Monitoring", "purpose": "SLA", "nodeCount": 4, "nodeIds": ["node-78","node-88","node-92","node-98"] },
+      { "id": "c2-12", "c1CategoryId": "c1-4", "c2Name": "Networking", "description": "Network policies", "purpose": "Connectivity", "nodeCount": 4, "nodeIds": ["node-115","node-70","node-69","node-71"] },
+      { "id": "c2-13", "c1CategoryId": "c1-5", "c2Name": "Modeling", "description": "Model registry", "purpose": "ML models", "nodeCount": 5, "nodeIds": ["node-102","node-103","node-104","node-101","node-112"] },
+      { "id": "c2-14", "c1CategoryId": "c1-5", "c2Name": "Features", "description": "Feature store", "purpose": "Features", "nodeCount": 3, "nodeIds": ["node-107","node-106","node-105"] },
+      { "id": "c2-15", "c1CategoryId": "c1-1", "c2Name": "Admin", "description": "Administration", "purpose": "Admin UI & policies", "nodeCount": 3, "nodeIds": ["node-21","node-22","node-83"] }
+  ],
+  "c2Relationships": [
+      { "id": "c2-rel-1", "c1CategoryId": "c1-2", "fromC2": "c2-4", "toC2": "c2-5", "relationshipType": "feeds" },
+      { "id": "c2-rel-2", "c1CategoryId": "c1-3", "fromC2": "c2-9", "toC2": "c2-10", "relationshipType": "depends on" },
+      { "id": "c2-rel-3", "c1CategoryId": "c1-5", "fromC2": "c2-13", "toC2": "c2-14", "relationshipType": "uses" }
+  ],
+  "crossC1C2Relationships": [
+      { "id": "cross-1", "fromC1": "c1-2", "toC1": "c1-1", "fromC2": "c2-4", "toC2": "c2-1", "description": "data flows" },
+      { "id": "cross-2", "fromC1": "c1-5", "toC1": "c1-3", "fromC2": "c2-13", "toC2": "c2-9", "description": "models used in pipelines" }
+    ]
+  }
+}

@@ -48,3 +48,13 @@ export interface CrossC1C2Relationship {
 	toC2: string;
 	label: string;
 }
+
+/* CHANGES START */
+export interface ReactFlowNode {
+	id: string;
+	position?: { x: number; y: number };
+	data: { label?: string; [key: string]: any };
+	type?: string;
+	style?: Record<string, any>;
+}
+/* CHANGES END */
