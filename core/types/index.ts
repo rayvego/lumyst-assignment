@@ -9,6 +9,9 @@ export interface GraphEdge {
 	source: string;
 	target: string;
 	label: string;
+	data?: {
+		curvature?: number;
+	};
 }
 
 export interface C1Output {
@@ -38,6 +41,19 @@ export interface C2Relationship {
 	fromC2: string;
 	toC2: string;
 	label: string;
+}
+
+export interface ReactFlowEdge {
+	id: string;
+	source: string;
+	target: string;
+	label?: string;
+	type?: string;
+	style?: React.CSSProperties; // React.CSSProperties is not defined, but we'll assume it's available in the project
+	labelStyle?: React.CSSProperties;
+	pathOptions?: { // This is the correct way to pass curvature to React Flow v12
+		curvature?: number;
+	};
 }
 
 export interface CrossC1C2Relationship {
