@@ -120,15 +120,17 @@ async function main() {
     // Arrange the graph
     const arranged = options.codebase 
       ? await arrangeCodebaseGraph(nodes, edges)
-      : await arrangeGraph(nodes, edges, {
+        : await arrangeGraph(nodes, edges, {
           algorithm: options.algorithm || 'layered',
           direction: options.direction || 'DOWN',
-          spacing: options.spacing ? {
-            nodeNode: options.spacing,
-            edgeNode: Math.floor(options.spacing * 0.4),
-            edgeEdge: Math.floor(options.spacing * 0.2),
-            componentComponent: Math.floor(options.spacing * 1.6),
-          } : undefined,
+          ...(options.spacing && {
+            spacing: {
+              nodeNode: options.spacing,
+              edgeNode: Math.floor(options.spacing * 0.4),
+              edgeEdge: Math.floor(options.spacing * 0.2),
+              componentComponent: Math.floor(options.spacing * 1.6),
+            }
+          }),
         });
 
     // Write output
@@ -147,6 +149,5 @@ async function main() {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  main();
-}
+// Run the CLI
+main().catch(console.error);
