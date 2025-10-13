@@ -1,0 +1,203 @@
+{
+  "nodes": [
+    {
+      "id": "pkg-core",
+      "label": "core",
+      "type": "package",
+      "children": [
+        {
+          "id": "mod-utils",
+          "label": "utils.ts",
+          "type": "module",
+          "children": [
+            {
+              "id": "fn-validateInput",
+              "label": "validateInput",
+              "type": "function"
+            },
+            {
+              "id": "fn-formatOutput",
+              "label": "formatOutput", 
+              "type": "function"
+            }
+          ]
+        },
+        {
+          "id": "mod-parser",
+          "label": "parser.ts",
+          "type": "module",
+          "children": [
+            {
+              "id": "class-Parser",
+              "label": "Parser",
+              "type": "class",
+              "children": [
+                {
+                  "id": "fn-parse",
+                  "label": "parse",
+                  "type": "function"
+                },
+                {
+                  "id": "fn-validate",
+                  "label": "validate",
+                  "type": "function"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pkg-ui",
+      "label": "ui",
+      "type": "package",
+      "children": [
+        {
+          "id": "mod-components",
+          "label": "components.ts",
+          "type": "module",
+          "children": [
+            {
+              "id": "class-Button",
+              "label": "Button",
+              "type": "class"
+            },
+            {
+              "id": "class-Modal",
+              "label": "Modal",
+              "type": "class"
+            }
+          ]
+        },
+        {
+          "id": "mod-hooks",
+          "label": "hooks.ts",
+          "type": "module",
+          "children": [
+            {
+              "id": "fn-useData",
+              "label": "useData",
+              "type": "function"
+            },
+            {
+              "id": "fn-useParser",
+              "label": "useParser", 
+              "type": "function"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pkg-api",
+      "label": "api",
+      "type": "package",
+      "children": [
+        {
+          "id": "mod-server",
+          "label": "server.ts",
+          "type": "module",
+          "children": [
+            {
+              "id": "class-Server",
+              "label": "Server",
+              "type": "class",
+              "children": [
+                {
+                  "id": "fn-start",
+                  "label": "start",
+                  "type": "function"
+                },
+                {
+                  "id": "fn-handleRequest",
+                  "label": "handleRequest",
+                  "type": "function"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mod-routes",
+          "label": "routes.ts", 
+          "type": "module",
+          "children": [
+            {
+              "id": "fn-getUser",
+              "label": "getUser",
+              "type": "function"
+            },
+            {
+              "id": "fn-createUser",
+              "label": "createUser",
+              "type": "function"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "source": "fn-useParser",
+      "target": "class-Parser",
+      "type": "imports"
+    },
+    {
+      "id": "edge-2", 
+      "source": "class-Parser",
+      "target": "fn-validateInput",
+      "type": "calls"
+    },
+    {
+      "id": "edge-3",
+      "source": "fn-validate",
+      "target": "fn-validateInput",
+      "type": "calls"
+    },
+    {
+      "id": "edge-4",
+      "source": "fn-handleRequest",
+      "target": "class-Parser",
+      "type": "imports"
+    },
+    {
+      "id": "edge-5",
+      "source": "fn-getUser",
+      "target": "fn-formatOutput",
+      "type": "calls"
+    },
+    {
+      "id": "edge-6",
+      "source": "fn-createUser", 
+      "target": "fn-formatOutput",
+      "type": "calls"
+    },
+    {
+      "id": "edge-7",
+      "source": "fn-useData",
+      "target": "fn-getUser",
+      "type": "calls"
+    },
+    {
+      "id": "edge-8",
+      "source": "class-Modal",
+      "target": "fn-useData",
+      "type": "calls"
+    },
+    {
+      "id": "edge-9",
+      "source": "class-Button",
+      "target": "fn-createUser",
+      "type": "calls"
+    },
+    {
+      "id": "edge-10",
+      "source": "fn-start",
+      "target": "fn-handleRequest", 
+      "type": "calls"
+    }
+  ]
+}
