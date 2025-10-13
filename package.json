@@ -11,9 +11,13 @@
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",
     "@xyflow/react": "^12.8.6",
+    "acorn": "^8.15.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "cytoscape": "^3.33.1",
+    "cytoscape-klay": "^3.1.4",
     "dagre": "^0.8.5",
+    "glob": "^11.0.3",
     "lucide-react": "^0.544.0",
     "next": "15.5.4",
     "react": "19.1.0",
