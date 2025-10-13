@@ -1,5 +1,5 @@
 import dagre from 'dagre';
-import type { GraphNode, GraphEdge, C1Output, C2Subcategory, C2Relationship, CrossC1C2Relationship } from './types';
+import type { GraphNode, GraphEdge, C1Output, C2Subcategory, C2Relationship, CrossC1C2Relationship, ReactFlowEdge } from './types';
 
 export class GraphFormatService {
 	layoutCategoriesWithNodes(
@@ -60,6 +60,31 @@ export class GraphFormatService {
 				};
 			}).filter((edge): edge is GraphEdge => edge !== null),
 		];
+
+		// --- START: Bidirectional Edge Curvature Logic ---
+		const edgePairs = new Map<string, string>();
+		const curvature = 0.3;
+
+		allEdges.forEach((edge) => {
+			const source = edge.source;
+			const target = edge.target;
+			const pairKey1 = `${source}-${target}`;
+			const pairKey2 = `${target}-${source}`;
+
+			if (edgePairs.has(pairKey2)) {
+				// Found a pair, assign curvature
+				const firstEdge = allEdges.find(e => e.id === edgePairs.get(pairKey2));
+				if (firstEdge) {
+					firstEdge.data = { ...firstEdge.data, curvature };
+				}
+				edge.data = { ...edge.data, curvature: -curvature };
+				// Remove to avoid re-processing
+				edgePairs.delete(pairKey2);
+			} else {
+				edgePairs.set(pairKey1, edge.id);
+			}
+		});
+		// --- END: Bidirectional Edge Curvature Logic ---
 
 		allEdges.forEach((edge) => {
 			if (edge) {

@@ -1,4 +1,4 @@
-import type { GraphNode, GraphEdge, C1Output, C2Subcategory } from './types';
+import type { GraphNode, GraphEdge, C1Output, C2Subcategory, ReactFlowEdge } from './types';
 
 export class ReactFlowService {
 	convertDataToReactFlowDataTypes(
@@ -50,20 +50,29 @@ export class ReactFlowService {
 			}))
 		];
 
-		const reactFlowEdges = edges.map((edge) => ({
-			id: edge.id,
-			source: edge.source,
-			target: edge.target,
-			label: edge.label,
-			style: edge.label === 'contains'
-				? { stroke: '#9ca3af', strokeDasharray: '5,5', strokeWidth: 1 } // Dashed light gray for containment
-				: edge.id.startsWith('c2_relationship')
-				? { stroke: '#059669', strokeWidth: 2 } // Dark green for C2-C2 relationships
-				: edge.id.startsWith('cross_c1_c2_rel')
-				? { stroke: '#d97706', strokeWidth: 2 } // Dark orange for cross C1-C2 relationships
-				: { stroke: '#374151', strokeWidth: 1 }, // Dark gray for other edges
-			labelStyle: { fill: '#000', fontWeight: '500' },
-		}));
+		const reactFlowEdges: ReactFlowEdge[] = edges.map((edge: GraphEdge) => {
+			const isContainment = edge.label === 'contains';
+			const isC2Relationship = edge.id.startsWith('c2_relationship');
+			const isCrossC1C2 = edge.id.startsWith('cross_c1_c2_rel');
+			const curvature = edge.data?.curvature || 0.1; 
+
+			return {
+				id: edge.id,
+				source: edge.source,
+				target: edge.target,
+				label: edge.label,
+				type: 'default', 
+				style: isContainment
+					? { stroke: '#9ca3af', strokeDasharray: '5,5', strokeWidth: 1 }
+					: isC2Relationship
+					? { stroke: '#059669', strokeWidth: 2 }
+					: isCrossC1C2
+					? { stroke: '#d97706', strokeWidth: 2 }
+					: { stroke: '#374151', strokeWidth: 1 },
+				pathOptions: { curvature },
+				labelStyle: { fill: '#000', fontWeight: '500' },
+			};
+		});
 
 		return {
 			nodes: reactFlowNodes,
