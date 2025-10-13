@@ -6,6 +6,7 @@ import { useCallback, useState } from "react";
 import { convertDataToGraphNodesAndEdges } from "../core/data/data-converter";
 import { GraphFormatService } from "../core/graph-format.service";
 import { ReactFlowService } from "../core/react-flow.service";
+import { BidirectionalEdge } from "../components/bidirectional-edge";
 
 const graphFormatService = new GraphFormatService();
 const reactFlowService = new ReactFlowService();
@@ -52,18 +53,30 @@ export default function App() {
 		[],
 	);
 
+	// Define edge types
+	const edgeTypes = {
+		bidirectional: BidirectionalEdge as any,
+	};
+
 	return (
-		<div style={{ width: "100vw", height: "100vh", background: "white" }}>
+		<div style={{ 
+			width: "100vw", 
+			height: "100vh", 
+			background: "linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)"
+		}}>
 			<ReactFlow
 				nodes={nodes}
 				edges={edges}
+				edgeTypes={edgeTypes}
 				onNodesChange={onNodesChange}
 				onEdgesChange={onEdgesChange}
 				onConnect={onConnect}
 				fitView
 				minZoom={0.1}
 				maxZoom={2}
-				style={{ background: "white" }}
+				style={{ 
+					background: "transparent"
+				}}
 			/>
 		</div>
 	);

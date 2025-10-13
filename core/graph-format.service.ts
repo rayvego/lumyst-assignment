@@ -15,25 +15,69 @@ export class GraphFormatService {
 		c2Subcategories.forEach(c2 => {
 			c2NameToIdMap.set(c2.c2Name, c2.id);
 		});
-		const dagreGraph = new dagre.graphlib.Graph();
-		dagreGraph.setDefaultEdgeLabel(() => ({}));
 
-		// Set up the graph
-		dagreGraph.setGraph({ rankdir: 'TB' });
+		// Layout strategy: Create clean, organized tree areas
+		const c1Spacing = 1000; // Horizontal spacing between C1 categories
+		const c1Width = 900; // Width allocated to each C1 category
+		const c1Height = 600; // Height allocated to each C1 category
+		const c2VerticalSpacing = 150; // Vertical spacing between C2 nodes
+		const c2HorizontalSpacing = 220; // Horizontal spacing between C2 nodes
 
-		// Add all nodes to dagre
-		const allNodes = [
-			...graphNodes,
-			...c1Outputs.map(c1 => ({ ...c1, type: 'c1' })),
-			...c2Subcategories.map(c2 => ({ ...c2, type: 'c2' }))
-		];
+		// Position C1 categories in a clean horizontal layout
+		const positionedC1Nodes = c1Outputs.map((node, index) => ({
+			...node,
+			position: {
+				x: 50 + (index * c1Spacing),
+				y: 80,
+			},
+		}));
 
-
-		allNodes.forEach((node) => {
-			dagreGraph.setNode(node.id, { width: 150, height: 50 });
+		// Group C2 subcategories by their C1 category
+		const c2ByC1 = new Map();
+		c2Subcategories.forEach(c2 => {
+			if (!c2ByC1.has(c2.c1CategoryId)) {
+				c2ByC1.set(c2.c1CategoryId, []);
+			}
+			c2ByC1.get(c2.c1CategoryId).push(c2);
 		});
 
-		// Add all edges to dagre
+		// Position C2 nodes in a clean grid layout within each C1 area
+		const positionedC2Nodes: C2Subcategory[] = [];
+		c1Outputs.forEach((c1Node, c1Index) => {
+			const c2NodesForThisC1 = c2ByC1.get(c1Node.id) || [];
+			const baseX = 50 + (c1Index * c1Spacing);
+			const baseY = 250;
+			
+			// Calculate grid layout
+			const nodesPerRow = Math.ceil(Math.sqrt(c2NodesForThisC1.length));
+			const actualWidth = Math.min(nodesPerRow, c2NodesForThisC1.length);
+			
+			// Position C2 nodes in a clean grid
+			c2NodesForThisC1.forEach((c2Node: C2Subcategory, c2Index: number) => {
+				const row = Math.floor(c2Index / nodesPerRow);
+				const col = c2Index % nodesPerRow;
+				const centerOffset = (nodesPerRow - actualWidth) * c2HorizontalSpacing / 2;
+				
+				positionedC2Nodes.push({
+					...c2Node,
+					position: {
+						x: baseX + (col * c2HorizontalSpacing) + centerOffset,
+						y: baseY + (row * c2VerticalSpacing),
+					},
+				});
+			});
+		});
+
+		// Position regular graph nodes (if any) in a separate area
+		const positionedGraphNodes = graphNodes.map((node, index) => ({
+			...node,
+			position: {
+				x: (c1Outputs.length * c1Spacing) + (index * 300),
+				y: 50,
+			},
+		}));
+
+		// Build the edges array
 		const allEdges: GraphEdge[] = [
 			...graphEdges,
 			// Edges from C1 to their C2 subcategories
@@ -44,65 +88,52 @@ export class GraphFormatService {
 				label: 'contains'
 			})),
 
-			// C2 relationships
+			// C2 relationships (within same C1 category)
 			...c2Relationships.map(rel => {
 				const sourceId = c2NameToIdMap.get(rel.fromC2);
 				const targetId = c2NameToIdMap.get(rel.toC2);
 				if (!sourceId || !targetId) {
-					// Skip relationships where C2 nodes don't exist
 					return null;
 				}
-				return {
-					id: rel.id,
-					source: sourceId,
-					target: targetId,
-					label: rel.label
-				};
+				
+				// Only include relationships within the same C1 category
+				const sourceC2 = c2Subcategories.find(c2 => c2.id === sourceId);
+				const targetC2 = c2Subcategories.find(c2 => c2.id === targetId);
+				
+				if (sourceC2 && targetC2 && sourceC2.c1CategoryId === targetC2.c1CategoryId) {
+					return {
+						id: rel.id,
+						source: sourceId,
+						target: targetId,
+						label: rel.label
+					};
+				}
+				return null;
+			}).filter((edge): edge is GraphEdge => edge !== null),
+
+			// Cross C1-C2 relationships (between different C1 categories)
+			...crossC1C2Relationships.map(rel => {
+				const sourceId = c2NameToIdMap.get(rel.fromC2);
+				const targetId = c2NameToIdMap.get(rel.toC2);
+				if (!sourceId || !targetId) {
+					return null;
+				}
+				
+				// Only include cross-category relationships
+				const sourceC2 = c2Subcategories.find(c2 => c2.id === sourceId);
+				const targetC2 = c2Subcategories.find(c2 => c2.id === targetId);
+				
+				if (sourceC2 && targetC2 && sourceC2.c1CategoryId !== targetC2.c1CategoryId) {
+					return {
+						id: rel.id,
+						source: sourceId,
+						target: targetId,
+						label: rel.label
+					};
+				}
+				return null;
 			}).filter((edge): edge is GraphEdge => edge !== null),
 		];
-
-		allEdges.forEach((edge) => {
-			if (edge) {
-				dagreGraph.setEdge(edge.source, edge.target);
-			}
-		});
-
-		// Calculate layout
-		dagre.layout(dagreGraph);
-
-		// Apply positions to all nodes
-		const positionedGraphNodes = graphNodes.map((node) => {
-			const nodeWithPosition = dagreGraph.node(node.id);
-			return {
-				...node,
-				position: {
-					x: nodeWithPosition.x - nodeWithPosition.width / 2,
-					y: nodeWithPosition.y - nodeWithPosition.height / 2,
-				},
-			};
-		});
-
-		const positionedC1Nodes = c1Outputs.map((node) => {
-			const nodeWithPosition = dagreGraph.node(node.id);
-			return {
-				...node,
-				position: {
-					x: nodeWithPosition.x - nodeWithPosition.width / 2,
-					y: nodeWithPosition.y - nodeWithPosition.height / 2,
-				},
-			};
-		});
-
-		const positionedC2Nodes = c2Subcategories.map((node) => {
-			const nodeWithPosition = dagreGraph.node(node.id);
-			return {
-				...node,
-				position: {
-					x: nodeWithPosition.x - nodeWithPosition.width / 2,
-					y: nodeWithPosition.y - nodeWithPosition.height / 2,
-				},
-			};
-		});
 
 		return {
 			graphNodes: positionedGraphNodes,

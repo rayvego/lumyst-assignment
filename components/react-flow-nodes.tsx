@@ -1,13 +1,12 @@
 import { Handle, Position } from "@xyflow/react";
-import type { ReactFlowNode } from "../core/types";
 
 interface BaseNodeProps {
-	data: ReactFlowNode["data"];
+	data: any;
 	selected?: boolean;
 }
 
 interface CategoryNodeProps extends BaseNodeProps {
-	data: ReactFlowNode["data"] & {
+	data: any & {
 		categoryData?: {
 			c1Category?: string;
 			c2Name?: string;
