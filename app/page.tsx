@@ -1,11 +1,12 @@
 "use client";
 
-import { addEdge, applyEdgeChanges, applyNodeChanges, ReactFlow } from "@xyflow/react";
+import { addEdge, applyEdgeChanges, applyNodeChanges, ReactFlow, Controls, MiniMap, Background } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import { useCallback, useState } from "react";
 import { convertDataToGraphNodesAndEdges } from "../core/data/data-converter";
 import { GraphFormatService } from "../core/graph-format.service";
 import { ReactFlowService } from "../core/react-flow.service";
+import { nodeTypes } from "../components/react-flow-nodes";
 
 const graphFormatService = new GraphFormatService();
 const reactFlowService = new ReactFlowService();
@@ -52,6 +53,16 @@ export default function App() {
 		[],
 	);
 
+	const defaultEdgeOptions = {
+		strokeWidth: 1.5,
+	};
+
+	const fitViewOptions = {
+		padding: 0.3,
+	};
+
+	const snapGrid: [number, number] = [15, 15];
+
 	return (
 		<div style={{ width: "100vw", height: "100vh", background: "white" }}>
 			<ReactFlow
@@ -61,10 +72,22 @@ export default function App() {
 				onEdgesChange={onEdgesChange}
 				onConnect={onConnect}
 				fitView
-				minZoom={0.1}
+				fitViewOptions={fitViewOptions}
+				minZoom={0.05}
 				maxZoom={2}
+				snapToGrid={true}
+				snapGrid={snapGrid}
+				panOnScroll
+				selectionOnDrag
+				panOnDrag={[1, 2]}
+				defaultEdgeOptions={defaultEdgeOptions}
 				style={{ background: "white" }}
-			/>
+				nodeTypes={nodeTypes}
+			>
+				<Controls />
+				<MiniMap />
+				<Background gap={15} />
+			</ReactFlow>
 		</div>
 	);
 }

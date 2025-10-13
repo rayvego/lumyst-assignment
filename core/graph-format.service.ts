@@ -19,7 +19,16 @@ export class GraphFormatService {
 		dagreGraph.setDefaultEdgeLabel(() => ({}));
 
 		// Set up the graph
-		dagreGraph.setGraph({ rankdir: 'TB' });
+		dagreGraph.setGraph({
+			rankdir: 'TB',
+			nodesep: 150,
+			edgesep: 80,
+			ranksep: 200,
+			marginx: 50,
+			marginy: 50,
+			ranker: 'longest-path',
+			acyclicer: 'greedy',
+		});
 
 		// Add all nodes to dagre
 		const allNodes = [
@@ -30,7 +39,16 @@ export class GraphFormatService {
 
 
 		allNodes.forEach((node) => {
-			dagreGraph.setNode(node.id, { width: 150, height: 50 });
+			let width = 220;
+			let height = 80;
+			if (node.type === 'c1') {
+				width = 240;
+				height = 100;
+			} else if (node.type === 'c2') {
+				width = 220;
+				height = 90;
+			}
+			dagreGraph.setNode(node.id, { width, height });
 		});
 
 		// Add all edges to dagre
@@ -86,7 +104,18 @@ export class GraphFormatService {
 
 		allEdges.forEach((edge) => {
 			if (edge) {
-				dagreGraph.setEdge(edge.source, edge.target);
+				const edgeOptions: any = {
+					labelpos: 'c',
+					labeloffset: 10,
+				};
+				if (edge.label === 'contains') {
+					edgeOptions.weight = 2;
+					edgeOptions.minlen = 2;
+				} else {
+					edgeOptions.weight = 1;
+					edgeOptions.minlen = 2;
+				}
+				dagreGraph.setEdge(edge.source, edge.target, edgeOptions);
 			}
 		});
 
