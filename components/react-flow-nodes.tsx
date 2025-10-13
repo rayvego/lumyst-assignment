@@ -1,5 +1,7 @@
 import { Handle, Position } from "@xyflow/react";
-import type { ReactFlowNode } from "../core/types";
+import type { ReactFlowNode } from "../core/types/index";
+
+/* CHANGES START */
 
 interface BaseNodeProps {
 	data: ReactFlowNode["data"];
@@ -19,7 +21,6 @@ interface CategoryNodeProps extends BaseNodeProps {
 	};
 }
 
-// C1 Category Node Component
 export function C1CategoryNode({ data, selected }: CategoryNodeProps) {
 	return (
 		<div
@@ -77,7 +78,7 @@ export function C2SubcategoryNode({ data, selected }: CategoryNodeProps) {
 
 // Graph Node Component (for individual code elements)
 export function GraphNode({ data, selected }: BaseNodeProps) {
-	// Get colors based on node type - matching formatService.ts
+    
 	const getNodeColors = (nodeType: string) => {
 		switch (nodeType) {
 			case "class":
@@ -198,3 +199,5 @@ export const nodeTypes = {
 	c2SubcategoryNode: C2SubcategoryNode,
 	graphNode: GraphNode,
 };
+
+/* CHANGES END */
