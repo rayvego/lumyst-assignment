@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { addEdge, applyEdgeChanges, applyNodeChanges, ReactFlow } from "@xyflow/react";
@@ -6,6 +7,9 @@ import { useCallback, useState } from "react";
 import { convertDataToGraphNodesAndEdges } from "../core/data/data-converter";
 import { GraphFormatService } from "../core/graph-format.service";
 import { ReactFlowService } from "../core/react-flow.service";
+import BilateralEdge from "../components/edges/BilateralEdge";
+
+const edgeTypes = { bilateral: BilateralEdge };
 
 const graphFormatService = new GraphFormatService();
 const reactFlowService = new ReactFlowService();
@@ -36,35 +40,36 @@ const { nodes: initialNodes, edges: initialEdges } = reactFlowService.convertDat
 );
 
 export default function App() {
-	const [nodes, setNodes] = useState(initialNodes);
-	const [edges, setEdges] = useState(initialEdges);
+  const [nodes, setNodes] = useState(initialNodes);
+  const [edges, setEdges] = useState(initialEdges);
 
-	const onNodesChange = useCallback(
-		(changes: any) => setNodes((nodesSnapshot) => applyNodeChanges(changes, nodesSnapshot)),
-		[],
-	);
-	const onEdgesChange = useCallback(
-		(changes: any) => setEdges((edgesSnapshot) => applyEdgeChanges(changes, edgesSnapshot)),
-		[],
-	);
-	const onConnect = useCallback(
-		(params: any) => setEdges((edgesSnapshot) => addEdge(params, edgesSnapshot)),
-		[],
-	);
+  const onNodesChange = useCallback(
+    (changes: any) => setNodes((s) => applyNodeChanges(changes, s)),
+    [],
+  );
+  const onEdgesChange = useCallback(
+    (changes: any) => setEdges((s) => applyEdgeChanges(changes, s)),
+    [],
+  );
+  const onConnect = useCallback(
+    (params: any) => setEdges((s) => addEdge(params, s)),
+    [],
+  );
 
-	return (
-		<div style={{ width: "100vw", height: "100vh", background: "white" }}>
-			<ReactFlow
-				nodes={nodes}
-				edges={edges}
-				onNodesChange={onNodesChange}
-				onEdgesChange={onEdgesChange}
-				onConnect={onConnect}
-				fitView
-				minZoom={0.1}
-				maxZoom={2}
-				style={{ background: "white" }}
-			/>
-		</div>
-	);
+  return (
+    <div style={{ width: "100vw", height: "100vh", background: "white" }}>
+      <ReactFlow
+        nodes={nodes}
+        edges={edges}
+        onNodesChange={onNodesChange}
+        onEdgesChange={onEdgesChange}
+        onConnect={onConnect}
+        edgeTypes={edgeTypes}
+        fitView
+        minZoom={0.1}
+        maxZoom={2}
+        style={{ background: "white" }}
+      />
+    </div>
+  );
 }
