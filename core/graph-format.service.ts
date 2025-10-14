@@ -2,136 +2,120 @@ import dagre from 'dagre';
 import type { GraphNode, GraphEdge, C1Output, C2Subcategory, C2Relationship, CrossC1C2Relationship } from './types';
 
 export class GraphFormatService {
-	layoutCategoriesWithNodes(
-		graphNodes: GraphNode[],
-		graphEdges: GraphEdge[],
-		c1Outputs: C1Output[],
-		c2Subcategories: C2Subcategory[],
-		c2Relationships: C2Relationship[],
-		crossC1C2Relationships: CrossC1C2Relationship[]
-	) {
-		// Create a mapping from C2 names to C2 IDs for relationships
-		const c2NameToIdMap = new Map();
-		c2Subcategories.forEach(c2 => {
-			c2NameToIdMap.set(c2.c2Name, c2.id);
-		});
-		const dagreGraph = new dagre.graphlib.Graph();
-		dagreGraph.setDefaultEdgeLabel(() => ({}));
+    layoutCategoriesWithNodes(
+        graphNodes: GraphNode[],
+        graphEdges: GraphEdge[],
+        c1Outputs: C1Output[],
+        c2Subcategories: C2Subcategory[],
+        c2Relationships: C2Relationship[],
+        crossC1C2Relationships: CrossC1C2Relationship[]
+    ): {
+        graphNodes: GraphNode[];
+        c1Nodes: C1Output[];
+        c2Nodes: C2Subcategory[];
+        edges: GraphEdge[];
+    } {
+        const dagreGraph = new dagre.graphlib.Graph({ compound: true });
+        dagreGraph.setDefaultEdgeLabel(() => ({}));
+        dagreGraph.setGraph({
+            rankdir: 'TB',
+            nodesep: 70,
+            ranksep: 90,
+            edgesep: 10,
+            marginx: 20,
+            marginy: 20,
+        });
 
-		// Set up the graph
-		dagreGraph.setGraph({ rankdir: 'TB' });
+        // 1. Add all nodes (C1, C2, and regular graph nodes)
+        c1Outputs.forEach(c1 => dagreGraph.setNode(c1.id, { label: c1.label, width: 220, height: 60 }));
+        c2Subcategories.forEach(c2 => dagreGraph.setNode(c2.id, { label: c2.label, width: 220, height: 60 }));
+        graphNodes.forEach(node => dagreGraph.setNode(node.id, { label: node.label, width: 220, height: 80 }));
 
-		// Add all nodes to dagre
-		const allNodes = [
-			...graphNodes,
-			...c1Outputs.map(c1 => ({ ...c1, type: 'c1' })),
-			...c2Subcategories.map(c2 => ({ ...c2, type: 'c2' }))
-		];
+        // 2. Set up the hierarchy using compound nodes
+        c2Subcategories.forEach(c2 => {
+            if (dagreGraph.hasNode(c2.c1CategoryId)) {
+                dagreGraph.setParent(c2.id, c2.c1CategoryId);
+            }
+        });
+        c2Subcategories.forEach(c2 => {
+            c2.nodeIds.forEach(nodeId => {
+                if (dagreGraph.hasNode(nodeId)) {
+                    dagreGraph.setParent(nodeId, c2.id);
+                }
+            });
+        });
 
+        // 3. Add all edges
+        const c2NameToIdMap = new Map(c2Subcategories.map(c2 => [c2.c2Name, c2.id]));
 
-		allNodes.forEach((node) => {
-			dagreGraph.setNode(node.id, { width: 150, height: 50 });
-		});
+        const allEdges = [
+            // Data is now guaranteed to be consistent from the data-converter
+            ...graphEdges,
+            ...c2Relationships.map(rel => {
+                const sourceId = c2NameToIdMap.get(rel.fromC2);
+                const targetId = c2NameToIdMap.get(rel.toC2);
+                if (!sourceId || !targetId) return null;
+                return { id: rel.id, source: sourceId, target: targetId, label: rel.label };
+            }).filter((e): e is GraphEdge => !!e),
+            ...crossC1C2Relationships.map(rel => {
+                const sourceId = c2NameToIdMap.get(rel.fromC2);
+                const targetId = c2NameToIdMap.get(rel.toC2);
+                if (!sourceId || !targetId) return null;
+                return { id: rel.id, source: sourceId, target: targetId, label: rel.label };
+            }).filter((e): e is GraphEdge => !!e),
+        ];
 
-		// Add all edges to dagre
-		const allEdges: GraphEdge[] = [
-			...graphEdges,
-			// Edges from C1 to their C2 subcategories
-			...c2Subcategories.map(c2 => ({
-				id: `c1-${c2.c1CategoryId}-to-c2-${c2.id}`,
-				source: c2.c1CategoryId,
-				target: c2.id,
-				label: 'contains'
-			})),
-			// Edges from C2 to their nodes
-			...c2Subcategories.flatMap(c2 =>
-				c2.nodeIds.map(nodeId => ({
-					id: `c2-${c2.id}-to-node-${nodeId}`,
-					source: c2.id,
-					target: nodeId,
-					label: 'contains'
-				}))
-			),
-			// C2 relationships
-			...c2Relationships.map(rel => {
-				const sourceId = c2NameToIdMap.get(rel.fromC2);
-				const targetId = c2NameToIdMap.get(rel.toC2);
-				if (!sourceId || !targetId) {
-					// Skip relationships where C2 nodes don't exist
-					return null;
-				}
-				return {
-					id: rel.id,
-					source: sourceId,
-					target: targetId,
-					label: rel.label
-				};
-			}).filter((edge): edge is GraphEdge => edge !== null),
-			// Cross C1-C2 relationships (connect C2 nodes across different C1 categories)
-			...crossC1C2Relationships.map(rel => {
-				const sourceId = c2NameToIdMap.get(rel.fromC2);
-				const targetId = c2NameToIdMap.get(rel.toC2);
-				if (!sourceId || !targetId) {
-					// Skip relationships where C2 nodes don't exist
-					return null;
-				}
-				return {
-					id: rel.id,
-					source: sourceId,
-					target: targetId,
-					label: rel.label
-				};
-			}).filter((edge): edge is GraphEdge => edge !== null)
-		];
+        allEdges.forEach((edge) => {
+            if (edge && dagreGraph.hasNode(edge.source) && dagreGraph.hasNode(edge.target)) {
+                dagreGraph.setEdge(edge.source, edge.target);
+            }
+        });
 
-		allEdges.forEach((edge) => {
-			if (edge) {
-				dagreGraph.setEdge(edge.source, edge.target);
-			}
-		});
+        // Calculate layout
+        dagre.layout(dagreGraph);
+        
+        const positionedGraphNodes = graphNodes.map((node) => {
+            const nodeWithPosition = dagreGraph.node(node.id);
+            return {
+                ...node,
+                position: {
+                    x: (nodeWithPosition?.x || 0) - (nodeWithPosition?.width || 0) / 2,
+                    y: (nodeWithPosition?.y || 0) - (nodeWithPosition?.height || 0) / 2,
+                },
+            };
+        });
 
-		// Calculate layout
-		dagre.layout(dagreGraph);
+        const positionedC1Nodes = c1Outputs.map((node) => {
+            const nodeWithPosition = dagreGraph.node(node.id);
+            return {
+                ...node,
+                position: {
+                    x: (nodeWithPosition?.x || 0) - (nodeWithPosition?.width || 0) / 2,
+                    y: (nodeWithPosition?.y || 0) - (nodeWithPosition?.height || 0) / 2,
+                },
+                width: nodeWithPosition?.width || 220,
+                height: nodeWithPosition?.height || 60,
+            };
+        });
 
-		// Apply positions to all nodes
-		const positionedGraphNodes = graphNodes.map((node) => {
-			const nodeWithPosition = dagreGraph.node(node.id);
-			return {
-				...node,
-				position: {
-					x: nodeWithPosition.x - nodeWithPosition.width / 2,
-					y: nodeWithPosition.y - nodeWithPosition.height / 2,
-				},
-			};
-		});
+        const positionedC2Nodes = c2Subcategories.map((node) => {
+            const nodeWithPosition = dagreGraph.node(node.id);
+            return {
+                ...node,
+                position: {
+                    x: (nodeWithPosition?.x || 0) - (nodeWithPosition?.width || 0) / 2,
+                    y: (nodeWithPosition?.y || 0) - (nodeWithPosition?.height || 0) / 2,
+                },
+                width: nodeWithPosition?.width || 220,
+                height: nodeWithPosition?.height || 60,
+            };
+        });
 
-		const positionedC1Nodes = c1Outputs.map((node) => {
-			const nodeWithPosition = dagreGraph.node(node.id);
-			return {
-				...node,
-				position: {
-					x: nodeWithPosition.x - nodeWithPosition.width / 2,
-					y: nodeWithPosition.y - nodeWithPosition.height / 2,
-				},
-			};
-		});
-
-		const positionedC2Nodes = c2Subcategories.map((node) => {
-			const nodeWithPosition = dagreGraph.node(node.id);
-			return {
-				...node,
-				position: {
-					x: nodeWithPosition.x - nodeWithPosition.width / 2,
-					y: nodeWithPosition.y - nodeWithPosition.height / 2,
-				},
-			};
-		});
-
-		return {
-			graphNodes: positionedGraphNodes,
-			c1Nodes: positionedC1Nodes,
-			c2Nodes: positionedC2Nodes,
-			edges: allEdges,
-		};
-	}
+        return {
+            graphNodes: positionedGraphNodes,
+            c1Nodes: positionedC1Nodes,
+            c2Nodes: positionedC2Nodes,
+            edges: allEdges,
+        };
+    }
 }

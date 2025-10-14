@@ -1,11 +1,12 @@
 "use client";
 
-import { addEdge, applyEdgeChanges, applyNodeChanges, ReactFlow } from "@xyflow/react";
+import { addEdge, applyEdgeChanges, applyNodeChanges, ReactFlow, Background, Controls, MiniMap, NodeChange, EdgeChange, Connection, Node, Edge } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import { useCallback, useState } from "react";
 import { convertDataToGraphNodesAndEdges } from "../core/data/data-converter";
 import { GraphFormatService } from "../core/graph-format.service";
 import { ReactFlowService } from "../core/react-flow.service";
+import { nodeTypes } from "../components/react-flow-nodes";
 
 const graphFormatService = new GraphFormatService();
 const reactFlowService = new ReactFlowService();
@@ -36,19 +37,19 @@ const { nodes: initialNodes, edges: initialEdges } = reactFlowService.convertDat
 );
 
 export default function App() {
-	const [nodes, setNodes] = useState(initialNodes);
-	const [edges, setEdges] = useState(initialEdges);
+	const [nodes, setNodes] = useState<Node[]>(initialNodes);
+	const [edges, setEdges] = useState<Edge[]>(initialEdges);
 
 	const onNodesChange = useCallback(
-		(changes: any) => setNodes((nodesSnapshot) => applyNodeChanges(changes, nodesSnapshot)),
+		(changes: NodeChange[]) => setNodes((nodesSnapshot) => applyNodeChanges(changes, nodesSnapshot)),
 		[],
 	);
 	const onEdgesChange = useCallback(
-		(changes: any) => setEdges((edgesSnapshot) => applyEdgeChanges(changes, edgesSnapshot)),
+		(changes: EdgeChange[]) => setEdges((edgesSnapshot) => applyEdgeChanges(changes, edgesSnapshot)),
 		[],
 	);
 	const onConnect = useCallback(
-		(params: any) => setEdges((edgesSnapshot) => addEdge(params, edgesSnapshot)),
+		(params: Connection) => setEdges((edgesSnapshot) => addEdge(params, edgesSnapshot)),
 		[],
 	);
 
@@ -60,11 +61,16 @@ export default function App() {
 				onNodesChange={onNodesChange}
 				onEdgesChange={onEdgesChange}
 				onConnect={onConnect}
+				nodeTypes={nodeTypes}
 				fitView
 				minZoom={0.1}
 				maxZoom={2}
-				style={{ background: "white" }}
-			/>
+				proOptions={{ hideAttribution: true }}
+			>
+				<Background />
+				<Controls />
+				<MiniMap />
+			</ReactFlow>
 		</div>
 	);
 }
