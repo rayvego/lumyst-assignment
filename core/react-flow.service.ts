@@ -24,7 +24,7 @@ export class ReactFlowService {
 					background: '#dbeafe',
 					border: '2px solid #000000ff',
 					color: '#1e40af',
-					borderRadius: '100px'
+					borderRadius: '6px'//changed the shape more smother
 				},
 			})),
 			...c1Nodes.map((node) => ({
@@ -37,7 +37,7 @@ export class ReactFlowService {
 					border: '3px solid #000000ff',
 					color: '#991b1b',
 					fontWeight: 'bold',
-					borderRadius: '100px'
+					borderRadius: '6px'
 				},
 			})),
 			...c2Nodes.map((node) => ({
@@ -49,11 +49,11 @@ export class ReactFlowService {
 					background: '#f0fdf4',
 					border: '2px solid #000000ff',
 					color: '#166534',
-					borderRadius: '100px'
+					borderRadius: '6px'
 				},
 			}))
 		];
-
+    
         const processedEdgeIds = new Set<string>();
         const reactFlowEdges: Edge[] = [];
 
