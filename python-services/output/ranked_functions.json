@@ -1,0 +1,1581 @@
+[
+  {
+    "function_id": "code:fastapi/applications.py:__call__:1129",
+    "name": "__call__",
+    "importance_score": 0.45,
+    "is_utility": true,
+    "reasons": [
+      "Name matches utility pattern",
+      "Short function"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:__init__:66",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:add_api_route:1134",
+    "name": "add_api_route",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:add_api_websocket_route:1253",
+    "name": "add_api_websocket_route",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:api_route:1193",
+    "name": "api_route",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:build_middleware_stack:995",
+    "name": "build_middleware_stack",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:decorator:1222",
+    "name": "decorator",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:decorator:1322",
+    "name": "decorator",
+    "importance_score": 0.85,
+    "is_utility": false,
+    "reasons": [
+      "Moderate complexity",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:decorator:4540",
+    "name": "decorator",
+    "importance_score": 0.65,
+    "is_utility": false,
+    "reasons": [
+      "Very short function",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:decorator:4615",
+    "name": "decorator",
+    "importance_score": 0.5,
+    "is_utility": false,
+    "reasons": [
+      "Very short function",
+      "Moderate complexity",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:decorator:4662",
+    "name": "decorator",
+    "importance_score": 0.5,
+    "is_utility": false,
+    "reasons": [
+      "Very short function",
+      "Moderate complexity",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:delete:2667",
+    "name": "delete",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:exception_handler:4621",
+    "name": "exception_handler",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:get:1538",
+    "name": "get",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:head:3413",
+    "name": "head",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:include_router:1333",
+    "name": "include_router",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:middleware:4575",
+    "name": "middleware",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:on_event:4546",
+    "name": "on_event",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:openapi:1043",
+    "name": "openapi",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:openapi:1081",
+    "name": "openapi",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:options:3040",
+    "name": "options",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:patch:3786",
+    "name": "patch",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:post:2289",
+    "name": "post",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:put:1911",
+    "name": "put",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:redoc_html:1120",
+    "name": "redoc_html",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:setup:1076",
+    "name": "setup",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:swagger_ui_html:1092",
+    "name": "swagger_ui_html",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:swagger_ui_redirect:1110",
+    "name": "swagger_ui_redirect",
+    "importance_score": 0.65,
+    "is_utility": false,
+    "reasons": [
+      "Very short function",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:trace:4164",
+    "name": "trace",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:websocket:1268",
+    "name": "websocket",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/applications.py:websocket_route:4537",
+    "name": "websocket_route",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/encoders.py:decimal_encoder:36",
+    "name": "decimal_encoder",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/encoders.py:generate_encoders_by_class_tuples:87",
+    "name": "generate_encoders_by_class_tuples",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/encoders.py:isoformat:30",
+    "name": "isoformat",
+    "importance_score": 0.65,
+    "is_utility": false,
+    "reasons": [
+      "Very short function",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/encoders.py:jsonable_encoder:101",
+    "name": "jsonable_encoder",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/exception_handlers.py:http_exception_handler:10",
+    "name": "http_exception_handler",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/exception_handlers.py:request_validation_exception_handler:19",
+    "name": "request_validation_exception_handler",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/exception_handlers.py:websocket_request_validation_exception_handler:28",
+    "name": "websocket_request_validation_exception_handler",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/exceptions.py:__init__:109",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/exceptions.py:__init__:149",
+    "name": "__init__",
+    "importance_score": 0.35,
+    "is_utility": true,
+    "reasons": [
+      "Name matches utility pattern",
+      "Very short function"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/exceptions.py:__init__:157",
+    "name": "__init__",
+    "importance_score": 0.35,
+    "is_utility": true,
+    "reasons": [
+      "Name matches utility pattern",
+      "Very short function"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/exceptions.py:__init__:167",
+    "name": "__init__",
+    "importance_score": 0.35,
+    "is_utility": true,
+    "reasons": [
+      "Name matches utility pattern",
+      "Very short function"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/exceptions.py:__init__:36",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/exceptions.py:__str__:171",
+    "name": "__str__",
+    "importance_score": 0.45,
+    "is_utility": true,
+    "reasons": [
+      "Name matches utility pattern",
+      "Short function"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/exceptions.py:errors:152",
+    "name": "errors",
+    "importance_score": 0.65,
+    "is_utility": false,
+    "reasons": [
+      "Very short function",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/middleware/asyncexitstack.py:__call__:14",
+    "name": "__call__",
+    "importance_score": 0.45,
+    "is_utility": true,
+    "reasons": [
+      "Name matches utility pattern",
+      "Short function"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/middleware/asyncexitstack.py:__init__:8",
+    "name": "__init__",
+    "importance_score": 0.3,
+    "is_utility": true,
+    "reasons": [
+      "Name matches utility pattern",
+      "Short function",
+      "Moderate complexity"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/openapi/docs.py:get_redoc_html:160",
+    "name": "get_redoc_html",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/openapi/docs.py:get_swagger_ui_html:25",
+    "name": "get_swagger_ui_html",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/openapi/docs.py:get_swagger_ui_oauth2_redirect_html:255",
+    "name": "get_swagger_ui_oauth2_redirect_html",
+    "importance_score": 0.75,
+    "is_utility": false,
+    "reasons": [
+      "Low complexity",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/openapi/models.py:__get_pydantic_core_schema__:50",
+    "name": "__get_pydantic_core_schema__",
+    "importance_score": 0.45,
+    "is_utility": true,
+    "reasons": [
+      "Name matches utility pattern",
+      "Short function"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/openapi/models.py:__get_pydantic_json_schema__:44",
+    "name": "__get_pydantic_json_schema__",
+    "importance_score": 0.45,
+    "is_utility": true,
+    "reasons": [
+      "Name matches utility pattern",
+      "Short function"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/openapi/models.py:__get_validators__:24",
+    "name": "__get_validators__",
+    "importance_score": 0.35,
+    "is_utility": true,
+    "reasons": [
+      "Name matches utility pattern",
+      "Very short function"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/openapi/models.py:_validate:36",
+    "name": "_validate",
+    "importance_score": 0.85,
+    "is_utility": false,
+    "reasons": [
+      "Moderate complexity",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/openapi/models.py:validate:28",
+    "name": "validate",
+    "importance_score": 0.85,
+    "is_utility": false,
+    "reasons": [
+      "Moderate complexity",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/openapi/utils.py:_get_openapi_operation_parameters:93",
+    "name": "_get_openapi_operation_parameters",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/openapi/utils.py:generate_operation_id:205",
+    "name": "generate_operation_id",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/openapi/utils.py:generate_operation_summary:220",
+    "name": "generate_operation_summary",
+    "importance_score": 0.6,
+    "is_utility": false,
+    "reasons": [
+      "Short function",
+      "Moderate complexity",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/openapi/utils.py:get_fields_from_routes:444",
+    "name": "get_fields_from_routes",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/openapi/utils.py:get_openapi:475",
+    "name": "get_openapi",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/openapi/utils.py:get_openapi_operation_metadata:226",
+    "name": "get_openapi_operation_metadata",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/openapi/utils.py:get_openapi_operation_request_body:168",
+    "name": "get_openapi_operation_request_body",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/openapi/utils.py:get_openapi_path:252",
+    "name": "get_openapi_path",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/openapi/utils.py:get_openapi_security_definitions:76",
+    "name": "get_openapi_security_definitions",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/param_functions.py:Body:1262",
+    "name": "Body",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/param_functions.py:Cookie:958",
+    "name": "Cookie",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/param_functions.py:Depends:2219",
+    "name": "Depends",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/param_functions.py:File:1905",
+    "name": "File",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/param_functions.py:Form:1591",
+    "name": "Form",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/param_functions.py:Header:642",
+    "name": "Header",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/param_functions.py:Path:10",
+    "name": "Path",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/param_functions.py:Query:338",
+    "name": "Query",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/param_functions.py:Security:2279",
+    "name": "Security",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/params.py:__init__:141",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/params.py:__init__:227",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/params.py:__init__:27",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/params.py:__init__:311",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/params.py:__init__:397",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/params.py:__init__:479",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/params.py:__init__:596",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/params.py:__init__:680",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/params.py:__init__:764",
+    "name": "__init__",
+    "importance_score": 0.45,
+    "is_utility": true,
+    "reasons": [
+      "Name matches utility pattern",
+      "Short function"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/params.py:__init__:777",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/params.py:__repr__:134",
+    "name": "__repr__",
+    "importance_score": 0.35,
+    "is_utility": true,
+    "reasons": [
+      "Name matches utility pattern",
+      "Very short function"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/params.py:__repr__:591",
+    "name": "__repr__",
+    "importance_score": 0.35,
+    "is_utility": true,
+    "reasons": [
+      "Name matches utility pattern",
+      "Very short function"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/params.py:__repr__:770",
+    "name": "__repr__",
+    "importance_score": 0.45,
+    "is_utility": true,
+    "reasons": [
+      "Name matches utility pattern",
+      "Short function"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/responses.py:render:30",
+    "name": "render",
+    "importance_score": 0.5,
+    "is_utility": false,
+    "reasons": [
+      "Very short function",
+      "Moderate complexity",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/responses.py:render:43",
+    "name": "render",
+    "importance_score": 0.75,
+    "is_utility": false,
+    "reasons": [
+      "Short function",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:__init__:464",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:__init__:504",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:__init__:697",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:_merge_lifespan_context:201",
+    "name": "_merge_lifespan_context",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:_prepare_response_content:153",
+    "name": "_prepare_response_content",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:add_api_route:956",
+    "name": "add_api_route",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:add_api_websocket_route:1100",
+    "name": "add_api_websocket_route",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:api_route:1038",
+    "name": "api_route",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:app:102",
+    "name": "app",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:app:137",
+    "name": "app",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:app:140",
+    "name": "app",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:app:315",
+    "name": "app",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:app:441",
+    "name": "app",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:app:99",
+    "name": "app",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:decorator:1068",
+    "name": "decorator",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:decorator:1180",
+    "name": "decorator",
+    "importance_score": 0.6,
+    "is_utility": false,
+    "reasons": [
+      "Short function",
+      "Moderate complexity",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:decorator:1191",
+    "name": "decorator",
+    "importance_score": 0.65,
+    "is_utility": false,
+    "reasons": [
+      "Very short function",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:decorator:4510",
+    "name": "decorator",
+    "importance_score": 0.5,
+    "is_utility": false,
+    "reasons": [
+      "Very short function",
+      "Moderate complexity",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:decorator:944",
+    "name": "decorator",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:delete:2582",
+    "name": "delete",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:get:1441",
+    "name": "get",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:get_request_handler:292",
+    "name": "get_request_handler",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:get_route_handler:646",
+    "name": "get_route_handler",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:get_websocket_app:436",
+    "name": "get_websocket_app",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:head:3336",
+    "name": "head",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:include_router:1197",
+    "name": "include_router",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:matches:496",
+    "name": "matches",
+    "importance_score": 0.75,
+    "is_utility": false,
+    "reasons": [
+      "Short function",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:matches:663",
+    "name": "matches",
+    "importance_score": 0.75,
+    "is_utility": false,
+    "reasons": [
+      "Short function",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:merged_lifespan:204",
+    "name": "merged_lifespan",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:on_event:4482",
+    "name": "on_event",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:options:2959",
+    "name": "options",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:patch:3718",
+    "name": "patch",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:post:2200",
+    "name": "post",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:put:1818",
+    "name": "put",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:request_response:88",
+    "name": "request_response",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:route:937",
+    "name": "route",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:run_endpoint_function:279",
+    "name": "run_endpoint_function",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:serialize_response:218",
+    "name": "serialize_response",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:trace:4100",
+    "name": "trace",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:websocket:1121",
+    "name": "websocket",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:websocket_route:1188",
+    "name": "websocket_route",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/routing.py:websocket_session:129",
+    "name": "websocket_session",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/api_key.py:__call__:109",
+    "name": "__call__",
+    "importance_score": 0.35,
+    "is_utility": true,
+    "reasons": [
+      "Name matches utility pattern",
+      "Very short function"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/api_key.py:__call__:197",
+    "name": "__call__",
+    "importance_score": 0.35,
+    "is_utility": true,
+    "reasons": [
+      "Name matches utility pattern",
+      "Very short function"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/api_key.py:__call__:285",
+    "name": "__call__",
+    "importance_score": 0.35,
+    "is_utility": true,
+    "reasons": [
+      "Name matches utility pattern",
+      "Very short function"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/api_key.py:__init__:146",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/api_key.py:__init__:234",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/api_key.py:__init__:54",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/api_key.py:check_api_key:11",
+    "name": "check_api_key",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/http.py:__call__:186",
+    "name": "__call__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/http.py:__call__:300",
+    "name": "__call__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/http.py:__call__:402",
+    "name": "__call__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/http.py:__call__:81",
+    "name": "__call__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/http.py:__init__:129",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/http.py:__init__:251",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/http.py:__init__:355",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/http.py:__init__:69",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/oauth2.py:__call__:378",
+    "name": "__call__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/oauth2.py:__call__:487",
+    "name": "__call__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/oauth2.py:__call__:597",
+    "name": "__call__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/oauth2.py:__init__:215",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/oauth2.py:__init__:320",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/oauth2.py:__init__:399",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/oauth2.py:__init__:508",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/oauth2.py:__init__:60",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/oauth2.py:__init__:625",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/open_id_connect_url.py:__call__:74",
+    "name": "__call__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/open_id_connect_url.py:__init__:16",
+    "name": "__init__",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/security/utils.py:get_authorization_scheme_param:3",
+    "name": "get_authorization_scheme_param",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/utils.py:create_cloned_field:108",
+    "name": "create_cloned_field",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/utils.py:create_model_field:62",
+    "name": "create_model_field",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/utils.py:deep_dict_update:187",
+    "name": "deep_dict_update",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/utils.py:generate_operation_id_for_path:164",
+    "name": "generate_operation_id_for_path",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/utils.py:generate_unique_id:179",
+    "name": "generate_unique_id",
+    "importance_score": 1.0,
+    "is_utility": false,
+    "reasons": [
+      "Complex business logic"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/utils.py:get_path_param_names:58",
+    "name": "get_path_param_names",
+    "importance_score": 0.35,
+    "is_utility": true,
+    "reasons": [
+      "Name matches utility pattern",
+      "Very short function"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/utils.py:get_value_or_default:205",
+    "name": "get_value_or_default",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  },
+  {
+    "function_id": "code:fastapi/utils.py:is_body_allowed_for_status_code:41",
+    "name": "is_body_allowed_for_status_code",
+    "importance_score": 0.7,
+    "is_utility": false,
+    "reasons": [
+      "Name matches utility pattern",
+      "Insufficient utility signals (requires 2+)"
+    ]
+  }
+]
