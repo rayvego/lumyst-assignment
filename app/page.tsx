@@ -48,8 +48,33 @@ export default function App() {
 		[],
 	);
 	const onConnect = useCallback(
-		(params: any) => setEdges((edgesSnapshot) => addEdge(params, edgesSnapshot)),
-		[],
+	(params: any) =>
+		setEdges((edgesSnapshot) => {
+		// Create a unique ID for the new edge
+		const newEdge = { ...params, id: `e${params.source}-${params.target}`, type: "default" };
+
+		// Create a unique ID for the reverse edge
+		const reverseEdge = {
+			source: params.target,
+			target: params.source,
+			id: `e${params.target}-${params.source}`, // The crucial addition!
+			type: "default",
+		};
+
+		// Check if the reverse edge already exists by its unique ID
+		const reverseExists = edgesSnapshot.some(
+			(edge) => edge.id === reverseEdge.id
+		);
+
+		// Add both edges if the reverse doesn't exist
+		if (!reverseExists) {
+			return addEdge(newEdge, [...edgesSnapshot, reverseEdge]);
+		}
+
+		// Otherwise, just add the new edge
+		return addEdge(newEdge, edgesSnapshot);
+		}),
+	[],
 	);
 
 	return (
