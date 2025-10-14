@@ -23,7 +23,7 @@ interface CategoryNodeProps extends BaseNodeProps {
 export function C1CategoryNode({ data, selected }: CategoryNodeProps) {
 	return (
 		<div
-			className={`bg-gradient-to-br from-purple-600 to-purple-800 border-2 border-purple-400 rounded-lg p-3 shadow-lg hover:shadow-xl hover:from-purple-500 hover:to-purple-700 transition-all cursor-pointer min-w-[180px] max-w-[240px] w-[220px] overflow-hidden ${
+			className={`bg-gradient-to-br from-purple-600 to-purple-800 border-2 border-purple-400 rounded-lg p-3 shadow-lg hover:shadow-xl hover:from-purple-500 hover:to-purple-700 transition-all cursor-pointer min-w-[180px] max-w-[240px] w-full whitespace-normal overflow-hidden ${
 				selected ? "ring-4 ring-purple-300 scale-105" : ""
 			}`}
 		>

@@ -18,7 +18,8 @@ export class ReactFlowService {
 					background: '#dbeafe',
 					border: '2px solid #3b82f6',
 					color: '#1e40af',
-					borderRadius: '6px'
+					borderRadius: '6px',
+					wordWrap: 'break-word'
 				},
 			})),
 			// C1 category nodes
@@ -32,7 +33,8 @@ export class ReactFlowService {
 					border: '3px solid #dc2626',
 					color: '#991b1b',
 					fontWeight: 'bold',
-					borderRadius: '6px'
+					borderRadius: '6px',
+					wordWrap: 'break-word'
 				},
 			})),
 			// C2 subcategory nodes
@@ -45,7 +47,8 @@ export class ReactFlowService {
 					background: '#f0fdf4',
 					border: '2px solid #16a34a',
 					color: '#166534',
-					borderRadius: '6px'
+					borderRadius: '6px',
+					wordWrap: 'break-word'
 				},
 			}))
 		];
