@@ -223,6 +223,15 @@
 		],
 		"c2Relationships": [
 			{
+    "id": "c2_relationship_reverse_test",
+    "c1CategoryId": "c1_category_process_1_1759561025059_1",
+    "fromC2": "API Routing and Structure",
+    "toC2": "Application Core and Lifecycle",
+    "relationshipType": "is configured by",
+    "description": "The routing system is configured by and integrated into the application's core.",
+    "nodeConnections": 3
+  },
+			{
 				"id": "c2_relationship_process_1_1759561025059_c1_category_process_1_1759561025059_1_1",
 				"c1CategoryId": "c1_category_process_1_1759561025059_1",
 				"fromC2": "Application Core and Lifecycle",
