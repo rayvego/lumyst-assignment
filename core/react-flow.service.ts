@@ -18,7 +18,8 @@ export class ReactFlowService {
 					background: '#dbeafe',
 					border: '2px solid #3b82f6',
 					color: '#1e40af',
-					borderRadius: '6px'
+					borderRadius: '6px',
+					wordWrap: 'break-word'
 				},
 			})),
 			// C1 category nodes
@@ -32,7 +33,8 @@ export class ReactFlowService {
 					border: '3px solid #dc2626',
 					color: '#991b1b',
 					fontWeight: 'bold',
-					borderRadius: '6px'
+					borderRadius: '6px',
+					wordWrap: 'break-word'
 				},
 			})),
 			// C2 subcategory nodes
@@ -45,25 +47,54 @@ export class ReactFlowService {
 					background: '#f0fdf4',
 					border: '2px solid #16a34a',
 					color: '#166534',
-					borderRadius: '6px'
+					borderRadius: '6px',
+					wordWrap: 'break-word'
 				},
 			}))
 		];
 
-		const reactFlowEdges = edges.map((edge) => ({
-			id: edge.id,
-			source: edge.source,
-			target: edge.target,
-			label: edge.label,
-			style: edge.label === 'contains'
-				? { stroke: '#9ca3af', strokeDasharray: '5,5', strokeWidth: 1 } // Dashed light gray for containment
-				: edge.id.startsWith('c2_relationship')
-				? { stroke: '#059669', strokeWidth: 2 } // Dark green for C2-C2 relationships
-				: edge.id.startsWith('cross_c1_c2_rel')
-				? { stroke: '#d97706', strokeWidth: 2 } // Dark orange for cross C1-C2 relationships
-				: { stroke: '#374151', strokeWidth: 1 }, // Dark gray for other edges
-			labelStyle: { fill: '#000', fontWeight: '500' },
-		}));
+		const reactFlowEdges = edges.map((edge) => {
+			const edgeType = 'default';
+			const style: any = {
+				strokeWidth: 1.5,
+			};
+			let markerEnd: any = {
+				type: 'arrowclosed',
+				width: 20,
+				height: 20,
+			};
+			let pathOptions: any = {
+				offset: 20,
+			};
+
+			if (edge.label === 'contains') {
+				style.stroke = '#6b7280';
+				style.strokeDasharray = '5,5';
+				markerEnd = {}; // No arrow for containment edges
+				pathOptions = { offset: 50 };
+			} else if (edge.id.startsWith('c2_relationship')) {
+				style.stroke = '#22c55e'; // Green
+				markerEnd.color = '#22c55e';
+			} else if (edge.id.startsWith('cross_c1_c2_rel')) {
+				style.stroke = '#f97316'; // Orange
+				style.animated = true;
+				markerEnd.color = '#f97316';
+			} else {
+				style.stroke = '#4b5563';
+				markerEnd.color = '#4b5563';
+			}
+
+			return {
+				id: edge.id,
+				source: edge.source,
+				target: edge.target,
+				label: edge.label,
+				type: edgeType,
+				style,
+				markerEnd,
+				pathOptions,
+			};
+		});
 
 		return {
 			nodes: reactFlowNodes,

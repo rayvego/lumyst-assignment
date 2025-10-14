@@ -23,11 +23,18 @@ interface CategoryNodeProps extends BaseNodeProps {
 export function C1CategoryNode({ data, selected }: CategoryNodeProps) {
 	return (
 		<div
-			className={`bg-gradient-to-br from-purple-600 to-purple-800 border-2 border-purple-400 rounded-lg p-3 shadow-lg hover:shadow-xl hover:from-purple-500 hover:to-purple-700 transition-all cursor-pointer min-w-[180px] max-w-[240px] w-[220px] overflow-hidden ${
-				selected ? "ring-2 ring-purple-300" : ""
+			className={`bg-gradient-to-br from-purple-600 to-purple-800 border-2 border-purple-400 rounded-lg p-3 shadow-lg hover:shadow-xl hover:from-purple-500 hover:to-purple-700 transition-all cursor-pointer min-w-[180px] max-w-[240px] w-full whitespace-normal overflow-hidden ${
+				selected ? "ring-4 ring-purple-300 scale-105" : ""
 			}`}
 		>
-			<Handle type="target" position={Position.Top} className="w-3 h-3 bg-purple-300" />
+			<Handle type="target" position={Position.Top} id="top-target" className="w-3 h-3 bg-purple-300 border-2 border-white" />
+			<Handle type="source" position={Position.Top} id="top-source" className="w-3 h-3 bg-purple-300 border-2 border-white" />
+			<Handle type="target" position={Position.Right} id="right-target" className="w-3 h-3 bg-purple-300 border-2 border-white" />
+			<Handle type="source" position={Position.Right} id="right-source" className="w-3 h-3 bg-purple-300 border-2 border-white" />
+			<Handle type="target" position={Position.Bottom} id="bottom-target" className="w-3 h-3 bg-purple-300 border-2 border-white" />
+			<Handle type="source" position={Position.Bottom} id="bottom-source" className="w-3 h-3 bg-purple-300 border-2 border-white" />
+			<Handle type="target" position={Position.Left} id="left-target" className="w-3 h-3 bg-purple-300 border-2 border-white" />
+			<Handle type="source" position={Position.Left} id="left-source" className="w-3 h-3 bg-purple-300 border-2 border-white" />
 
 			<div className="flex items-center gap-2">
 				<div className="w-2 h-2 bg-purple-300 rounded-full flex-shrink-0" />
@@ -41,8 +48,6 @@ export function C1CategoryNode({ data, selected }: CategoryNodeProps) {
 					<p className="text-purple-200 text-xs">{data.categoryData?.nodesInCategory || 0} nodes</p>
 				</div>
 			</div>
-
-			<Handle type="source" position={Position.Bottom} className="w-3 h-3 bg-purple-300" />
 		</div>
 	);
 }
@@ -52,10 +57,17 @@ export function C2SubcategoryNode({ data, selected }: CategoryNodeProps) {
 	return (
 		<div
 			className={`bg-gradient-to-br from-indigo-600 to-indigo-800 border-2 border-indigo-400 rounded-lg p-3 shadow-lg hover:shadow-xl hover:from-indigo-500 hover:to-indigo-700 transition-all cursor-pointer min-w-[160px] max-w-[220px] w-[220px] overflow-hidden ${
-				selected ? "ring-2 ring-indigo-300" : ""
+				selected ? "ring-4 ring-indigo-300 scale-105" : ""
 			}`}
 		>
-			<Handle type="target" position={Position.Top} className="w-3 h-3 bg-indigo-300" />
+			<Handle type="target" position={Position.Top} id="top-target" className="w-3 h-3 bg-indigo-300 border-2 border-white" />
+			<Handle type="source" position={Position.Top} id="top-source" className="w-3 h-3 bg-indigo-300 border-2 border-white" />
+			<Handle type="target" position={Position.Right} id="right-target" className="w-3 h-3 bg-indigo-300 border-2 border-white" />
+			<Handle type="source" position={Position.Right} id="right-source" className="w-3 h-3 bg-indigo-300 border-2 border-white" />
+			<Handle type="target" position={Position.Bottom} id="bottom-target" className="w-3 h-3 bg-indigo-300 border-2 border-white" />
+			<Handle type="source" position={Position.Bottom} id="bottom-source" className="w-3 h-3 bg-indigo-300 border-2 border-white" />
+			<Handle type="target" position={Position.Left} id="left-target" className="w-3 h-3 bg-indigo-300 border-2 border-white" />
+			<Handle type="source" position={Position.Left} id="left-source" className="w-3 h-3 bg-indigo-300 border-2 border-white" />
 
 			<div className="flex items-center gap-2">
 				<div className="w-2 h-2 bg-indigo-300 rounded-full flex-shrink-0" />
@@ -69,8 +81,6 @@ export function C2SubcategoryNode({ data, selected }: CategoryNodeProps) {
 					<p className="text-indigo-200 text-xs">{data.categoryData?.nodeCount || 0} nodes</p>
 				</div>
 			</div>
-
-			<Handle type="source" position={Position.Bottom} className="w-3 h-3 bg-indigo-300" />
 		</div>
 	);
 }
@@ -139,18 +149,23 @@ export function GraphNode({ data, selected }: BaseNodeProps) {
 
 	return (
 		<div
-			className="border-2 rounded-lg p-3 shadow-lg hover:shadow-xl transition-all cursor-pointer min-w-[160px] max-w-[220px] w-[220px] overflow-hidden"
+			className={`border-2 rounded-lg p-3 shadow-lg hover:shadow-xl transition-all cursor-pointer min-w-[160px] max-w-[220px] w-[220px] overflow-hidden ${
+				selected ? "ring-4 scale-105" : ""
+			}`}
 			style={{
 				background: `linear-gradient(to bottom right, ${colors.from}, ${colors.to})`,
 				borderColor: colors.border,
+				ringColor: colors.border,
 			}}
 		>
-			<Handle
-				type="target"
-				position={Position.Top}
-				className="w-3 h-3"
-				style={{ backgroundColor: colors.handle }}
-			/>
+			<Handle type="target" position={Position.Top} id="top-target" className="w-3 h-3 border-2 border-white" style={{ backgroundColor: colors.handle }} />
+			<Handle type="source" position={Position.Top} id="top-source" className="w-3 h-3 border-2 border-white" style={{ backgroundColor: colors.handle }} />
+			<Handle type="target" position={Position.Right} id="right-target" className="w-3 h-3 border-2 border-white" style={{ backgroundColor: colors.handle }} />
+			<Handle type="source" position={Position.Right} id="right-source" className="w-3 h-3 border-2 border-white" style={{ backgroundColor: colors.handle }} />
+			<Handle type="target" position={Position.Bottom} id="bottom-target" className="w-3 h-3 border-2 border-white" style={{ backgroundColor: colors.handle }} />
+			<Handle type="source" position={Position.Bottom} id="bottom-source" className="w-3 h-3 border-2 border-white" style={{ backgroundColor: colors.handle }} />
+			<Handle type="target" position={Position.Left} id="left-target" className="w-3 h-3 border-2 border-white" style={{ backgroundColor: colors.handle }} />
+			<Handle type="source" position={Position.Left} id="left-source" className="w-3 h-3 border-2 border-white" style={{ backgroundColor: colors.handle }} />
 
 			<div className="flex items-center gap-2">
 				<div
@@ -181,13 +196,6 @@ export function GraphNode({ data, selected }: BaseNodeProps) {
 					)}
 				</div>
 			</div>
-
-			<Handle
-				type="source"
-				position={Position.Bottom}
-				className="w-3 h-3"
-				style={{ backgroundColor: colors.handle }}
-			/>
 		</div>
 	);
 }
