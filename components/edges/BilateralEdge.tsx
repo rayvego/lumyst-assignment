@@ -15,36 +15,92 @@ export default function BilateralEdge(props: EdgeProps) {
   });
 
   const isBelow = data?.labelSide === "below";
-  const yShift = isBelow ? 12 : -12; 
+  const yShift = isBelow ? 14 : -14;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const strokeColor = (style as any)?.stroke ?? "#374151";
+
+  const angleDeg =
+    (Math.atan2(targetY - sourceY, targetX - sourceX) * 180) / Math.PI;
 
   return (
     <>
-      <BaseEdge id={id} path={edgePath} style={style} />
-      <EdgeLabelRenderer>
-        <div
-          style={{
-            position: "absolute",
-            transform: `translate(-50%, -50%)`,
-            left: labelX,
-            top: labelY,
-            pointerEvents: "none",
-            fontWeight: 500,
-            fontSize: 12,
-            opacity: 0.7,
-            zIndex: 2,
-          }}
-        >
-          ⇄
-        </div>
-      </EdgeLabelRenderer>
+      <BaseEdge id={id} path={edgePath} style={{ ...style, strokeWidth: 2 }} />
 
       <EdgeLabelRenderer>
         <div
-          style={{
+        style={{
             position: "absolute",
-            transform: `translate(-50%, calc(-50% + ${yShift}px))`,
             left: labelX,
             top: labelY,
+            transform: "translate(-50%, -50%)",
+            pointerEvents: "none",
+            zIndex: 2,
+        }}
+        >
+        <span
+            style={{
+            display: "inline-flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            background: "white",
+            borderRadius: 8,
+            padding: "0px 0px",
+            boxShadow: "0 1px 2px rgba(0,0,0,0.06)",
+            }}
+        >
+            <svg
+            width="11"
+            height="11"
+            viewBox="0 0 12 12"
+            style={{ transform: `rotate(${angleDeg}deg)`}}
+            >
+            <path
+                d="M1 6 H8"
+                stroke={strokeColor}
+                strokeWidth="1.8"
+                strokeLinecap="round"
+            />
+            <path
+                d="M6 3 L9 6 L6 9"
+                fill="none"
+                stroke={strokeColor}
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
+            </svg>
+            <svg
+            width="11"
+            height="11"
+            viewBox="0 0 12 12"
+            style={{ transform: `rotate(${angleDeg + 180}deg)`}}
+            >
+            <path
+                d="M1 6 H8"
+                stroke={strokeColor}
+                strokeWidth="1.8"
+                strokeLinecap="round"
+            />
+            <path
+                d="M6 3 L9 6 L6 9"
+                fill="none"
+                stroke={strokeColor}
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
+            </svg>
+        </span>
+        </div>
+
+        {/* offset label above/below */}
+        <div
+          style={{
+            position: "absolute",
+            left: labelX,
+            top: labelY,
+            transform: `translate(-50%, calc(-50% + ${yShift}px))`,
             pointerEvents: "all",
           }}
         >
