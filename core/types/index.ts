@@ -1,6 +1,11 @@
 export interface GraphNode {
 	id: string;
 	label: string;
+	type: string;
+	syntaxType?: string;
+	filePath?: string;
+	isAbstract?: boolean;
+	isOverride?: boolean;
 	position?: { x: number; y: number };
 }
 
@@ -17,6 +22,8 @@ export interface C1Output {
 	c1Category: string;
 	nodesInCategory: number;
 	nodeIds: string[];
+	width?: number;
+	height?: number;
 	position?: { x: number; y: number };
 }
 
@@ -29,6 +36,8 @@ export interface C2Subcategory {
 	purpose: string;
 	nodeCount: number;
 	nodeIds: string[];
+	width?: number;
+	height?: number;
 	position?: { x: number; y: number };
 }
 
