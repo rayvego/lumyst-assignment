@@ -9,6 +9,8 @@ export interface GraphEdge {
 	source: string;
 	target: string;
 	label: string;
+	type?: string;
+	curvature?: number; // ADD THIS LINE
 }
 
 export interface C1Output {
@@ -47,4 +49,42 @@ export interface CrossC1C2Relationship {
 	toC1: string;
 	toC2: string;
 	label: string;
+}
+
+// ADD THESE NEW TYPES FOR REACT FLOW
+export interface ReactFlowNode {
+	id: string;
+	position: { x: number; y: number };
+	data: {
+		label: string;
+		type?: string;
+		syntaxType?: string;
+		filePath?: string;
+		isAbstract?: boolean;
+		isOverride?: boolean;
+		categoryData?: {
+			c1Category?: string;
+			c2Name?: string;
+			nodesInCategory?: number;
+			nodeCount?: number;
+			categoryDescription?: string;
+			description?: string;
+		};
+	};
+	type?: string;
+	style?: any;
+}
+
+export interface ReactFlowEdge {
+	id: string;
+	source: string;
+	target: string;
+	label?: string;
+	type?: string;
+	data?: { label: string };
+	style?: any;
+	labelStyle?: any;
+	markerEnd?: any;
+	markerStart?: any;
+	curvature?: number;
 }

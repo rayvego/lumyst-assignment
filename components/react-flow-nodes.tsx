@@ -1,13 +1,29 @@
 import { Handle, Position } from "@xyflow/react";
-import type { ReactFlowNode } from "../core/types";
+import type { NodeProps } from "@xyflow/react"; // CHANGE THIS IMPORT
 
+// Remove the ReactFlowNode import and define props directly
 interface BaseNodeProps {
-	data: ReactFlowNode["data"];
+	data: {
+		label: string;
+		type?: string;
+		syntaxType?: string;
+		filePath?: string;
+		isAbstract?: boolean;
+		isOverride?: boolean;
+		categoryData?: {
+			c1Category?: string;
+			c2Name?: string;
+			nodesInCategory?: number;
+			nodeCount?: number;
+			categoryDescription?: string;
+			description?: string;
+		};
+	};
 	selected?: boolean;
 }
 
 interface CategoryNodeProps extends BaseNodeProps {
-	data: ReactFlowNode["data"] & {
+	data: BaseNodeProps["data"] & {
 		categoryData?: {
 			c1Category?: string;
 			c2Name?: string;
@@ -78,7 +94,7 @@ export function C2SubcategoryNode({ data, selected }: CategoryNodeProps) {
 // Graph Node Component (for individual code elements)
 export function GraphNode({ data, selected }: BaseNodeProps) {
 	// Get colors based on node type - matching formatService.ts
-	const getNodeColors = (nodeType: string) => {
+	const getNodeColors = (nodeType?: string) => {
 		switch (nodeType) {
 			case "class":
 			case "interface":

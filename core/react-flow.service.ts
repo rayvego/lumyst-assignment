@@ -7,6 +7,9 @@ export class ReactFlowService {
 		c2Nodes: C2Subcategory[],
 		edges: GraphEdge[]
 	) {
+		// Detect bidirectional edges and assign types
+		const processedEdges = this.processBidirectionalEdges(edges);
+
 		const reactFlowNodes = [
 			// Regular graph nodes
 			...graphNodes.map((node) => ({
@@ -50,24 +53,69 @@ export class ReactFlowService {
 			}))
 		];
 
-		const reactFlowEdges = edges.map((edge) => ({
+		const reactFlowEdges = processedEdges.map((edge) => ({
 			id: edge.id,
 			source: edge.source,
 			target: edge.target,
 			label: edge.label,
+			type: edge.type || 'default',
+			data: { label: edge.label }, // Add label to data for custom edge
 			style: edge.label === 'contains'
-				? { stroke: '#9ca3af', strokeDasharray: '5,5', strokeWidth: 1 } // Dashed light gray for containment
+				? { stroke: '#9ca3af', strokeDasharray: '5,5', strokeWidth: 1 }
 				: edge.id.startsWith('c2_relationship')
-				? { stroke: '#059669', strokeWidth: 2 } // Dark green for C2-C2 relationships
+				? { stroke: '#059669', strokeWidth: 2 }
 				: edge.id.startsWith('cross_c1_c2_rel')
-				? { stroke: '#d97706', strokeWidth: 2 } // Dark orange for cross C1-C2 relationships
-				: { stroke: '#374151', strokeWidth: 1 }, // Dark gray for other edges
+				? { stroke: '#d97706', strokeWidth: 2 }
+				: { stroke: '#374151', strokeWidth: 1 },
 			labelStyle: { fill: '#000', fontWeight: '500' },
+			// Add curvature and markers for bidirectional edges
+			...(edge.type === 'bidirectional' && {
+				markerEnd: { type: 'arrowclosed', color: '#374151' },
+				markerStart: { type: 'arrowclosed', color: '#374151' },
+				curvature: edge.curvature || 0
+			}),
 		}));
 
 		return {
 			nodes: reactFlowNodes,
 			edges: reactFlowEdges,
 		};
+	}
+
+	private processBidirectionalEdges(edges: GraphEdge[]): GraphEdge[] {
+		const edgeMap = new Map();
+		const bidirectionalEdges = new Set();
+
+		// First pass: identify bidirectional pairs
+		edges.forEach(edge => {
+			const key = `${edge.source}-${edge.target}`;
+			const reverseKey = `${edge.target}-${edge.source}`;
+			
+			edgeMap.set(key, edge);
+			
+			// If reverse edge exists, mark both as bidirectional
+			if (edgeMap.has(reverseKey)) {
+				bidirectionalEdges.add(key);
+				bidirectionalEdges.add(reverseKey);
+			}
+		});
+
+		// Second pass: update edges with bidirectional type and curvature
+		return edges.map(edge => {
+			const key = `${edge.source}-${edge.target}`;
+			
+			if (bidirectionalEdges.has(key)) {
+				// Determine which edge gets which curvature
+				const isForward = edge.source < edge.target;
+				
+				return {
+					...edge,
+					type: 'bidirectional',
+					curvature: isForward ? 0.3 : -0.3 // Curve in opposite directions
+				};
+			}
+			
+			return edge;
+		});
 	}
 }
