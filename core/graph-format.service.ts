@@ -1,137 +1,175 @@
-import dagre from 'dagre';
-import type { GraphNode, GraphEdge, C1Output, C2Subcategory, C2Relationship, CrossC1C2Relationship } from './types';
+import dagre from "dagre";
+import type {
+  C1Output,
+  C2Relationship,
+  C2Subcategory,
+  CrossC1C2Relationship,
+  GraphEdge,
+  GraphNode,
+} from "./types";
+
+const NODE_WIDTH = 150;
+const NODE_HEIGHT = 40;
+const CLUSTER_PADDING = 40;
 
 export class GraphFormatService {
-	layoutCategoriesWithNodes(
-		graphNodes: GraphNode[],
-		graphEdges: GraphEdge[],
-		c1Outputs: C1Output[],
-		c2Subcategories: C2Subcategory[],
-		c2Relationships: C2Relationship[],
-		crossC1C2Relationships: CrossC1C2Relationship[]
-	) {
-		// Create a mapping from C2 names to C2 IDs for relationships
-		const c2NameToIdMap = new Map();
-		c2Subcategories.forEach(c2 => {
-			c2NameToIdMap.set(c2.c2Name, c2.id);
-		});
-		const dagreGraph = new dagre.graphlib.Graph();
-		dagreGraph.setDefaultEdgeLabel(() => ({}));
+  layoutHierarchicalGraph(
+    graphNodes: GraphNode[],
+    graphEdges: GraphEdge[],
+    c1Outputs: C1Output[],
+    c2Subcategories: C2Subcategory[],
+    c2Relationships: C2Relationship[],
+    crossC1C2Relationships: CrossC1C2Relationship[],
+  ) {
+    const nodeMap = new Map(graphNodes.map((node) => [node.id, node]));
+    const c2NameToIdMap = new Map(
+      c2Subcategories.map((c2) => [c2.c2Name, c2.id]),
+    );
 
-		// Set up the graph
-		dagreGraph.setGraph({ rankdir: 'TB' });
+    const c2LayoutData = new Map();
+    for (const c2 of c2Subcategories) {
+      const innerGraph = new dagre.graphlib.Graph();
+      innerGraph.setGraph({ rankdir: "TB", marginx: 20, marginy: 20 });
+      innerGraph.setDefaultEdgeLabel(() => ({}));
 
-		// Add all nodes to dagre
-		const allNodes = [
-			...graphNodes,
-			...c1Outputs.map(c1 => ({ ...c1, type: 'c1' })),
-			...c2Subcategories.map(c2 => ({ ...c2, type: 'c2' }))
-		];
+      const innerNodeIds = new Set(c2.nodeIds);
+      for (const nodeId of c2.nodeIds) {
+        innerGraph.setNode(nodeId, {
+          label: nodeMap.get(nodeId)?.label,
+          width: NODE_WIDTH,
+          height: NODE_HEIGHT,
+        });
+      }
 
+      for (const edge of graphEdges) {
+        if (innerNodeIds.has(edge.source) && innerNodeIds.has(edge.target)) {
+          innerGraph.setEdge(edge.source, edge.target);
+        }
+      }
 
-		allNodes.forEach((node) => {
-			dagreGraph.setNode(node.id, { width: 150, height: 50 });
-		});
+      dagre.layout(innerGraph);
 
-		// Add all edges to dagre
-		const allEdges: GraphEdge[] = [
-			...graphEdges,
-			// Edges from C1 to their C2 subcategories
-			...c2Subcategories.map(c2 => ({
-				id: `c1-${c2.c1CategoryId}-to-c2-${c2.id}`,
-				source: c2.c1CategoryId,
-				target: c2.id,
-				label: 'contains'
-			})),
-			// Edges from C2 to their nodes
-			...c2Subcategories.flatMap(c2 =>
-				c2.nodeIds.map(nodeId => ({
-					id: `c2-${c2.id}-to-node-${nodeId}`,
-					source: c2.id,
-					target: nodeId,
-					label: 'contains'
-				}))
-			),
-			// C2 relationships
-			...c2Relationships.map(rel => {
-				const sourceId = c2NameToIdMap.get(rel.fromC2);
-				const targetId = c2NameToIdMap.get(rel.toC2);
-				if (!sourceId || !targetId) {
-					// Skip relationships where C2 nodes don't exist
-					return null;
-				}
-				return {
-					id: rel.id,
-					source: sourceId,
-					target: targetId,
-					label: rel.label
-				};
-			}).filter((edge): edge is GraphEdge => edge !== null),
-			// Cross C1-C2 relationships (connect C2 nodes across different C1 categories)
-			...crossC1C2Relationships.map(rel => {
-				const sourceId = c2NameToIdMap.get(rel.fromC2);
-				const targetId = c2NameToIdMap.get(rel.toC2);
-				if (!sourceId || !targetId) {
-					// Skip relationships where C2 nodes don't exist
-					return null;
-				}
-				return {
-					id: rel.id,
-					source: sourceId,
-					target: targetId,
-					label: rel.label
-				};
-			}).filter((edge): edge is GraphEdge => edge !== null)
-		];
+      c2LayoutData.set(c2.id, {
+        width: (innerGraph.graph().width ?? 0) + CLUSTER_PADDING,
+        height: (innerGraph.graph().height ?? 0) + CLUSTER_PADDING,
+        nodes: innerGraph.nodes().map((id) => ({ id, ...innerGraph.node(id) })),
+      });
+    }
 
-		allEdges.forEach((edge) => {
-			if (edge) {
-				dagreGraph.setEdge(edge.source, edge.target);
-			}
-		});
+    const macroGraph = new dagre.graphlib.Graph({ compound: true });
+    macroGraph.setGraph({ rankdir: "TB", nodesep: 50, ranksep: 70 });
+    macroGraph.setDefaultEdgeLabel(() => ({}));
 
-		// Calculate layout
-		dagre.layout(dagreGraph);
+    const allC2NodeIds = new Set(c2Subcategories.flatMap((c2) => c2.nodeIds));
+    const standaloneNodes = graphNodes.filter(
+      (node) => !allC2NodeIds.has(node.id),
+    );
 
-		// Apply positions to all nodes
-		const positionedGraphNodes = graphNodes.map((node) => {
-			const nodeWithPosition = dagreGraph.node(node.id);
-			return {
-				...node,
-				position: {
-					x: nodeWithPosition.x - nodeWithPosition.width / 2,
-					y: nodeWithPosition.y - nodeWithPosition.height / 2,
-				},
-			};
-		});
+    for (const node of standaloneNodes) {
+      macroGraph.setNode(node.id, {
+        label: node.label,
+        width: NODE_WIDTH,
+        height: NODE_HEIGHT,
+      });
+    }
 
-		const positionedC1Nodes = c1Outputs.map((node) => {
-			const nodeWithPosition = dagreGraph.node(node.id);
-			return {
-				...node,
-				position: {
-					x: nodeWithPosition.x - nodeWithPosition.width / 2,
-					y: nodeWithPosition.y - nodeWithPosition.height / 2,
-				},
-			};
-		});
+    for (const c1 of c1Outputs) {
+      macroGraph.setNode(c1.id, { label: c1.label });
+    }
 
-		const positionedC2Nodes = c2Subcategories.map((node) => {
-			const nodeWithPosition = dagreGraph.node(node.id);
-			return {
-				...node,
-				position: {
-					x: nodeWithPosition.x - nodeWithPosition.width / 2,
-					y: nodeWithPosition.y - nodeWithPosition.height / 2,
-				},
-			};
-		});
+    for (const c2 of c2Subcategories) {
+      const layout = c2LayoutData.get(c2.id);
+      macroGraph.setNode(c2.id, {
+        label: c2.label,
+        width: layout.width,
+        height: layout.height,
+      });
+      macroGraph.setParent(c2.id, c2.c1CategoryId);
+    }
 
-		return {
-			graphNodes: positionedGraphNodes,
-			c1Nodes: positionedC1Nodes,
-			c2Nodes: positionedC2Nodes,
-			edges: allEdges,
-		};
-	}
+    const allClusterEdges = [...c2Relationships, ...crossC1C2Relationships].map(
+      (rel) => {
+        const sourceId = c2NameToIdMap.get(rel.fromC2);
+        const targetId = c2NameToIdMap.get(rel.toC2);
+        if (sourceId && targetId) {
+          return {
+            id: rel.id,
+            source: sourceId,
+            target: targetId,
+            label: rel.label,
+          };
+        }
+        return null;
+      },
+    );
+
+    for (const edge of allClusterEdges) {
+      if (edge) {
+        macroGraph.setEdge(edge.source, edge.target, { label: edge.label });
+      }
+    }
+
+    dagre.layout(macroGraph);
+
+    const positionedC1Nodes = c1Outputs.map((c1) => {
+      const node = macroGraph.node(c1.id);
+      return {
+        ...c1,
+        position: { x: node.x - node.width / 2, y: node.y - node.height / 2 },
+        width: node.width,
+        height: node.height,
+      };
+    });
+
+    const positionedC2Nodes = c2Subcategories.map((c2) => {
+      const node = macroGraph.node(c2.id);
+      return {
+        ...c2,
+        position: { x: node.x - node.width / 2, y: node.y - node.height / 2 },
+        width: node.width,
+        height: node.height,
+      };
+    });
+
+    const positionedGraphNodes: (GraphNode & { parentNode?: string })[] = [];
+    for (const c2 of positionedC2Nodes) {
+      const layout = c2LayoutData.get(c2.id);
+      for (const innerNode of layout.nodes) {
+        const originalNode = graphNodes.find((n) => n.id === innerNode.id);
+        if (originalNode) {
+          positionedGraphNodes.push({
+            ...originalNode,
+            position: {
+              x: c2.position.x + innerNode.x - NODE_WIDTH / 2,
+              y: c2.position.y + innerNode.y - NODE_HEIGHT / 2,
+            },
+            parentNode: c2.id,
+          });
+        }
+      }
+    }
+
+    for (const node of standaloneNodes) {
+      const nodeWithPosition = macroGraph.node(node.id);
+      positionedGraphNodes.push({
+        ...node,
+        position: {
+          x: nodeWithPosition.x - nodeWithPosition.width / 2,
+          y: nodeWithPosition.y - nodeWithPosition.height / 2,
+        },
+      });
+    }
+
+    const allEdges = [
+      ...graphEdges,
+      ...(allClusterEdges.filter(Boolean) as GraphEdge[]),
+    ];
+
+    return {
+      graphNodes: positionedGraphNodes,
+      c1Nodes: positionedC1Nodes,
+      c2Nodes: positionedC2Nodes,
+      edges: allEdges,
+    };
+  }
 }
